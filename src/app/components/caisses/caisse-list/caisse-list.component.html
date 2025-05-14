@@ -39,7 +39,8 @@
       </div>
 
       <div class="col-md-3">
-        <button style="margin-top: 29px; background-color: #DB2B39; color: white" class="btn mt-4 " type="submit"><i class="fa fa-search"></i>
+        <button style="margin-top: 29px; background-color: #DB2B39; color: white" class="btn mt-4 " type="submit"><i
+          class="fa fa-search"></i>
         </button>
       </div>
     </form>
@@ -51,8 +52,8 @@
   @if (caisses.length > 0) {
     <div class="card">
       <div class="card-header text-white">
-          <span>{{ 'list_caisse' | translate }} </span>
-          <span class="badge" style="background-color: #DB2B39">{{ caisses.length }}</span>
+        <span>{{ 'list_caisse' | translate }} </span>
+        <span class="badge" style="background-color: #DB2B39">{{ caisses.length }}</span>
       </div>
       <div class="card-body">
         <div class="row">
@@ -78,28 +79,22 @@
               }; track caisse; let index = $index) {
                 <tr>
                   <td>{{ index + 1 }}</td>
-                  <td>{{caisse.codeCaisse}}</td>
+                  <td>{{ caisse.codeCaisse }}</td>
                   <td>{{ caisse.dateOuverture | dateTimeTransformPipe }}</td>
                   <td>{{ caisse.dateFermeture | dateTimeTransformPipe }}</td>
-                  <td>{{caisse.montantEspeces}}</td>
-                  <td>{{caisse.montantCheque}}</td>
-                  <td>{{caisse.montantEspeces}}</td>
-                  <td>{{caisse.montantCarte}}</td>
+                  <td>{{ caisse.montantEspeces }}</td>
+                  <td>{{ caisse.montantCheque }}</td>
+                  <td>{{ caisse.montantCarte }}</td>
+                  <td>{{ caisse.totalCaisse }}</td>
                   @if (caisse.etat) {
                     <td>{{ 'oui'|translate }}</td>
                   } @else {
                     <td>{{ 'non'|translate }}</td>
                   }
                   <td>
-                    @if (caisse.etat) {
-                      <button class="btn btn-info  "  style="background-color: #39A0ED; " type="button">
-                        {{ 'visualiser' | translate }}
-                      </button>
-                    } @else {
-                      <button disabled class="btn btn-info"  style="background-color: #DB2B39; color: white" type="button">
-                        {{ 'visualiser' | translate }}
-                      </button>
-                    }
+                    <button class="btn btn-info " (click)="navigateToDetails(caisse.id)" style="background-color: #39A0ED; " type="button">
+                      {{ 'visualiser' | translate }}
+                    </button>
                   </td>
                 </tr>
               }

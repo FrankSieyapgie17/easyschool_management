@@ -1,5 +1,4 @@
-import {Component, OnInit} from '@angular/core';
-import {EventManager} from "../../service/event-manager.service";
+import {Component} from '@angular/core';
 import {RouterLink} from "@angular/router";
 
 @Component({

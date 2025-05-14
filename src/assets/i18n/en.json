@@ -62,5 +62,6 @@
   "montant-espece": "Cash amount",
   "montant-cheque": "Check amount",
   "montant-carte": "Card amount",
-  "total-caisse": "Total cash register"
+  "total-caisse": "Total cash register",
+  "paiement": "Payment"
 }

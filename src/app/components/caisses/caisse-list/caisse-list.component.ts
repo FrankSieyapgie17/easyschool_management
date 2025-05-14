@@ -1,6 +1,5 @@
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
-import {NgbModal, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import {CaissesService} from '../caisses.service';
 import {NgxPaginationModule} from 'ngx-pagination';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -8,6 +7,7 @@ import {take} from 'rxjs/operators';
 import {DateTimeTransforme} from "../../../pipe/date-time-transforme";
 import {LocalStorageSharedService} from "../../../util/local-storage-shared.service";
 import {CaissesDTO} from "../../../../gs-api/src/models/caisses-dto";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-caisse-list',
@@ -15,15 +15,16 @@ import {CaissesDTO} from "../../../../gs-api/src/models/caisses-dto";
   imports: [
     NgxPaginationModule,
     ReactiveFormsModule,
-    TranslatePipe,
+
     DateTimeTransforme,
-    DateTimeTransforme
+    DateTimeTransforme,
+    TranslatePipe
   ],
   templateUrl: './caisse-list.component.html',
   styleUrl: './caisse-list.component.scss'
 })
 export class CaisseListComponent implements OnInit {
-  idEtablissement :number;
+  idEtablissement: number;
   caisseOpened = false;
   caisses: CaissesDTO[] = [];
   page = 1;
@@ -37,6 +38,7 @@ export class CaisseListComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
+    private route: Router,
     private caisseService: CaissesService,
     private localStorageService: LocalStorageSharedService
   ) {
@@ -69,4 +71,7 @@ export class CaisseListComponent implements OnInit {
     this.caisseOpened = !!dto;
   }
 
+  navigateToDetails(id: number) {
+    this.route.navigate(['paiement', id]).then()
+  }
 }

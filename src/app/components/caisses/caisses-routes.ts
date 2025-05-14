@@ -1,5 +1,6 @@
 import {Routes} from '@angular/router';
 import {CaisseListComponent} from './caisse-list/caisse-list.component';
+import {PaimentListComponent} from "./caisse-list/paiment-list/paiment-list.component";
 
 export const caissesRoutes: Routes = [
 
@@ -9,7 +10,17 @@ export const caissesRoutes: Routes = [
     data: {
       title: 'Caisses',
       seo: {
-        title: ' Caisses| easyschool'
+        title: ' Caisses | easyschool'
+      }
+    }
+  },
+  {
+    path: 'paiment/:id',
+    component: PaimentListComponent,
+    data: {
+      title: 'Paiements',
+      seo: {
+        title: ' Paiements | easyschool'
       }
     }
   }

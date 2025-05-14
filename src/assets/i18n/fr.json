@@ -44,5 +44,6 @@
   "montant-espece": "Montant en espèce",
   "montant-cheque": "Montant en chèque",
   "montant-carte": "Montant par carte",
-  "total-caisse": "Total caisse"
+  "total-caisse": "Total caisse",
+  "paiement": "Paiement"
 }
