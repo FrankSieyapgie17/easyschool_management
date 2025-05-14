@@ -1,0 +1,72 @@
+import {Component, OnInit} from '@angular/core';
+import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
+import {NgbModal, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
+import {CaissesService} from '../caisses.service';
+import {NgxPaginationModule} from 'ngx-pagination';
+import {TranslatePipe} from '@ngx-translate/core';
+import {take} from 'rxjs/operators';
+import {DateTimeTransforme} from "../../../pipe/date-time-transforme";
+import {LocalStorageSharedService} from "../../../util/local-storage-shared.service";
+import {CaissesDTO} from "../../../../gs-api/src/models/caisses-dto";
+
+@Component({
+  selector: 'app-caisse-list',
+  standalone: true,
+  imports: [
+    NgxPaginationModule,
+    ReactiveFormsModule,
+    TranslatePipe,
+    DateTimeTransforme,
+    DateTimeTransforme
+  ],
+  templateUrl: './caisse-list.component.html',
+  styleUrl: './caisse-list.component.scss'
+})
+export class CaisseListComponent implements OnInit {
+  idEtablissement :number;
+  caisseOpened = false;
+  caisses: CaissesDTO[] = [];
+  page = 1;
+  max_items = 5;
+
+  searchForm = this.fb.group({
+    status: [true],
+    order: ['desc'],
+    max_items: [5]
+  });
+
+  constructor(
+    private fb: FormBuilder,
+    private caisseService: CaissesService,
+    private localStorageService: LocalStorageSharedService
+  ) {
+  }
+
+  ngOnInit(): void {
+    this.idEtablissement = this.localStorageService.getIdEtablissement();
+    this.findAll();
+  }
+
+  findAll(): void {
+    this.caisseService.findAllCaisse({
+      idEtablissement: this.idEtablissement,
+      active: this.searchForm.get('status').value ?? undefined,
+      ordreDeClassement: this.searchForm.get('order').value ?? undefined
+    }).pipe(take(1)).subscribe((res) => {
+      this.caisses = res;
+    });
+    this.max_items = this.searchForm.get('max_items').value ?? 5;
+    this.findOpenCaisse();
+  }
+
+  findOpenCaisse(): void {
+    this.caisseService.findOpenCaisse(this.idEtablissement).subscribe((res) => {
+      this.getCaisseState(res);
+    });
+  }
+
+  getCaisseState(dto: CaissesDTO): void {
+    this.caisseOpened = !!dto;
+  }
+
+}

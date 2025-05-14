@@ -1,0 +1,38 @@
+
+.confirmation-content {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 500px;
+}
+
+.confirmation-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #dee2e6;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirmation-body {
+  padding: 1.5rem;
+}
+
+.confirmation-footer {
+  padding: 1.5rem;
+  border-top: 1px solid #dee2e6;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.confirmation-icon {
+  color: #0d6efd; /* Couleur bleue Bootstrap par défaut */
+  font-size: 2rem;
+  margin-right: 1rem;
+}

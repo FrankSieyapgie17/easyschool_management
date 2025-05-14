@@ -1,0 +1,13 @@
+  <div class="confirmation-content">
+    <div class="confirmation-header">
+      <h5 class="modal-title" id="confirmationModalLabel"><i class="fa  fa-question-circle confirmation-icon"></i> Confirmation</h5>
+      <button type="button" (click)="close()" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+    </div>
+    <div class="confirmation-body">
+      {{message|translate}}
+    </div>
+    <div class="confirmation-footer">
+      <button type="button" (click)="close()" class="btn btn-secondary" data-bs-dismiss="modal"> {{ 'cancel' | translate}} </button>
+      <button type="button" (click)="save()" class="btn btn-primary"> {{ 'confirm' | translate}}</button>
+    </div>
+  </div>

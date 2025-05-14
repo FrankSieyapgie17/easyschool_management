@@ -1,0 +1,245 @@
+body {
+  background-color: #f8f9fc;
+}
+.sidebar {
+  background-color: #002b5c;
+  min-height: 100vh;
+  width: 220px;
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+#apexcharts0bg4gpo3h{
+  width: 100%;
+}
+
+.side-bar-menu-title, .pages-title{
+  margin-top: 65px;
+}
+@media (max-width: 1482.98px) {
+  .sidebar {
+    position: fixed;
+    height: 100vh !important;
+    background-color: #002b5c;
+    left: 0;
+  }
+}
+
+@media (min-width: 1477.98px) {
+  .sidebar {
+    background-color: #002b5c;
+    left: 0;
+    animation: show-side-bar 0.5s ease forwards;
+  }
+}
+
+.text-gray-300{
+  color: #a6a9bf ;
+}
+.tendance-paeiment{
+  width: 67%;
+}
+.historique-hebdomadaire {
+  width: 31%;
+}
+.container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1256.98px) {
+  .tendance-paeiment{
+    width: 100%;
+    margin-right: 0 !important;
+  }
+  .card{
+    margin-right: 0 !important;
+  }
+  .historique-hebdomadaire {
+    width: 41%;
+  }
+}
+.sidebar a {
+  color: #ffffff;
+}
+.sidebar a:hover {
+  background-color: #004b93;
+  color: white;
+}
+.topbar {
+  background-color: #004b93;
+  color: white;
+  z-index: 1050;
+  position: fixed !important;
+}
+.footer {
+  background-color: #e9f1fb;
+  padding: 10px;
+  text-align: center;
+}
+.main-content {
+  padding: 20px;
+  width: 100vh;
+  z-index: -100;
+}
+
+.tendance-paeiment{
+  width: 67%;
+}
+.historique-hebdomadaire {
+  width: 31%;
+}
+.container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1256.98px) {
+  .tendance-paeiment{
+    width: 100%;
+    margin-right: 0 !important;
+  }
+  .card{
+    margin-right: 0 !important;
+  }
+  .historique-hebdomadaire {
+    width: 41%;
+  }
+}
+.card{
+
+}
+
+.card-header{
+  background-color: #004b93 !important ;
+}
+.hidde-side-bar {
+  animation: hidde-side-bar  0.5s ease forwards;
+}
+.show-side-bar{
+  animation: show-side-bar 0.5s ease forwards;
+}
+
+.text-gray-800 {
+  color: #5a5c69 !important;
+}
+.text-xs {
+  font-size: .7rem;
+}
+@keyframes hidde-side-bar {
+  from {
+    opacity: 1;
+    visibility: visible;
+    height: 100vh;
+  }
+  to {
+    position: absolute;
+    left: -100px;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes show-side-bar {
+  from {
+    position: absolute;
+    left: -100px;
+    opacity: 0;
+    visibility: hidden;
+
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    height: 100vh;
+  }
+}
+
+.border-left-primary {
+  border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-bottom-primary {
+  border-bottom: 0.25rem solid #4e73df !important;
+}
+
+.border-left-secondary {
+  border-left: 0.25rem solid #858796 !important;
+}
+
+.border-bottom-secondary {
+  border-bottom: 0.25rem solid #858796 !important;
+}
+
+.border-left-success {
+  border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-bottom-success {
+  border-bottom: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-info {
+  border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-bottom-info {
+  border-bottom: 0.25rem solid #36b9cc !important;
+}
+
+.border-left-warning {
+  border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-bottom-warning {
+  border-bottom: 0.25rem solid #f6c23e !important;
+}
+
+.border-left-danger {
+  border-left: 0.25rem solid #e74a3b !important;
+}
+
+.border-bottom-danger {
+  border-bottom: 0.25rem solid #e74a3b !important;
+}
+
+.border-left-light {
+  border-left: 0.25rem solid #f8f9fc !important;
+}
+
+.border-bottom-light {
+  border-bottom: 0.25rem solid #f8f9fc !important;
+}
+
+.border-left-dark {
+  border-left: 0.25rem solid #5a5c69 !important;
+}
+
+.border-bottom-dark {
+  border-bottom: 0.25rem solid #5a5c69 !important;
+}
+
+.font-weight-light {
+  font-weight: 300 !important;
+}
+
+.font-weight-lighter {
+  font-weight: lighter !important;
+}
+
+.font-weight-normal {
+  font-weight: 400 !important;
+}
+
+.font-weight-bold {
+  font-weight: 700 !important;
+}
+
+.font-weight-bolder {
+  font-weight: bolder !important;
+}
+
+.my-pagination ::ng-deep .ngx-pagination .current {
+  background: #DB2B39 !important;
+}

@@ -1,0 +1,47 @@
+/* tslint:disable */
+import { GrantedAuthority } from './granted-authority';
+import { Groupeutilisateurs } from './groupeutilisateurs';
+export interface Utilisateurs {
+  accorderreduction?: boolean;
+  accountNonExpired?: boolean;
+  accountNonLocked?: boolean;
+  activated?: boolean;
+  agent?: string;
+  authorities?: Array<GrantedAuthority>;
+  changemarkafterclosesequence?: boolean;
+  controlesaisienote?: boolean;
+  credentialsNonExpired?: boolean;
+  dateExpication?: string;
+  dateExpirationOtp?: string;
+  datecreation?: string;
+  datemodification?: string;
+  derniereDateConnexion?: string;
+  email?: string;
+  enabled?: boolean;
+  enregistrereleve?: boolean;
+  etablissementParDefaut?: number;
+  etablissementUnique?: boolean;
+  expirer?: boolean;
+  groupe?: Groupeutilisateurs;
+  id?: number;
+  inscrireeleve?: boolean;
+  login?: string;
+  managerteacher?: boolean;
+  modifiereleve?: boolean;
+  montantMinimunInscription?: boolean;
+  nomComplet?: string;
+  nombreConnexion?: number;
+  otp?: string;
+  password?: string;
+  payementpension?: boolean;
+  printreportcard?: boolean;
+  saisieabsence?: boolean;
+  saisienoteleve?: boolean;
+  sendEmailMsg?: boolean;
+  sendSmsMsg?: boolean;
+  sendWhatsappMsg?: boolean;
+  superAdmin?: boolean;
+  telephone?: string;
+  transfertstudent?: boolean;
+  username?: string;
+}

@@ -1,0 +1,8 @@
+<app-top-bar></app-top-bar>
+<div class="d-flex">
+  <app-side-bar [ngClass]="isSidebarVisible ? 'show-side-bar' : 'hidde-side-bar '" ></app-side-bar>
+  <div class="flex-grow-1 main-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+<app-footer></app-footer>
