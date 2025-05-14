@@ -12,8 +12,9 @@ import {BrowserAnimationsModule, provideAnimations} from '@angular/platform-brow
 import {environment} from '../environments/environment';
 import {NgHttpLoaderModule} from 'ng-http-loader';
 import {provideRouter} from "@angular/router";
-import {routes} from "./app.routing";
+
 import {NgApexchartsModule} from "ng-apexcharts";
+import {routes} from "./app.routes";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);

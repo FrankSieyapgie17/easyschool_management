@@ -15,7 +15,7 @@ export const caissesRoutes: Routes = [
     }
   },
   {
-    path: 'paiment/:id',
+    path: 'paiement/:id',
     component: PaimentListComponent,
     data: {
       title: 'Paiements',

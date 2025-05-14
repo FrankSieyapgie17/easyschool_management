@@ -72,6 +72,6 @@ export class CaisseListComponent implements OnInit {
   }
 
   navigateToDetails(id: number) {
-    this.route.navigate(['paiement', id]).then()
+    this.route.navigate(['caisse/paiement', id]).then()
   }
 }
