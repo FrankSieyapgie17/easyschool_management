@@ -1,12 +1,21 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {DateTimeTransforme} from "../../../../pipe/date-time-transforme";
 import {NgxPaginationModule} from "ngx-pagination";
 import {FormBuilder, ReactiveFormsModule} from "@angular/forms";
 import {TranslatePipe} from "@ngx-translate/core";
 import {CaissesDTO} from "../../../../../gs-api/src/models/caisses-dto";
-import {CaissesService} from "../../caisses.service";
 import {LocalStorageSharedService} from "../../../../util/local-storage-shared.service";
-import {take} from "rxjs/operators";
+import {ActivatedRoute} from "@angular/router";
+import {PaiementScolariteApiService} from "../../../../../gs-api/src/services/paiement-scolarite-api.service";
+import {PagePaiementScolaritesDTO} from "../../../../../gs-api/src/models/page-paiement-scolarites-dto";
+import {ClassesApiService} from "../../../../../gs-api/src/services/classes-api.service";
+import {Observable, takeUntil} from "rxjs";
+import {ClassesDTO} from "../../../../../gs-api/src/models/classes-dto";
+import {ModepayementsApiService} from "../../../../../gs-api/src/services/modepayements-api.service";
+import {ModePayementsDTO} from "../../../../../gs-api/src/models/mode-payements-dto";
+import {AsyncPipe} from "@angular/common";
+import {PaiementScolaritesDTO} from "../../../../../gs-api/src/models/paiement-scolarites-dto";
+import {CaissesApiService} from "../../../../../gs-api/src/services/caisses-api.service";
 
 @Component({
   selector: 'app-paiment-list',
@@ -15,56 +24,107 @@ import {take} from "rxjs/operators";
     DateTimeTransforme,
     NgxPaginationModule,
     ReactiveFormsModule,
-    TranslatePipe
+    TranslatePipe,
+    AsyncPipe
   ],
   templateUrl: './paiment-list.component.html',
   styleUrl: './paiment-list.component.scss'
 })
-export class PaimentListComponent {
-  idEtablissement :number;
-  caisseOpened = false;
-  caisses: CaissesDTO[] = [];
+export class PaimentListComponent implements OnInit {
+
+
+  idEtablissement: number;
+
   page = 1;
   max_items = 5;
+  caisse: CaissesDTO = {};
+  paiements: PagePaiementScolaritesDTO = {}
+  modePaiements$ :  Observable<Array<ModePayementsDTO>>;
 
+  $classes: Observable<ClassesDTO[]>;
   searchForm = this.fb.group({
-    status: [true],
+    classe: [null],
+    nomEleve: [null],
+    modepaiement: [''],
+    typePaiement: [''],
+    agent: [''],
+    dateDebut: [''],
+    dateFin: [''],
     order: ['desc'],
     max_items: [5]
   });
 
   constructor(
     private fb: FormBuilder,
-    private caisseService: CaissesService,
-    private localStorageService: LocalStorageSharedService
+    private localStorageService: LocalStorageSharedService,
+    private paiementService: PaiementScolariteApiService,
+    private activatedRoute: ActivatedRoute,
+    private CaisseService: CaissesApiService,
+    private localeStorageService: LocalStorageSharedService,
+    private classesService: ClassesApiService,
+    private modepaiementService: ModepayementsApiService
   ) {
   }
 
   ngOnInit(): void {
     this.idEtablissement = this.localStorageService.getIdEtablissement();
+    this.findAllClasses();
+    this.findAlleModePaiement();
     this.findAll();
+    this.findCaisseById();
+  }
+
+  findCaisseById(){
+    this.CaisseService.findCaisseById(this.activatedRoute.snapshot.params['id']).subscribe(
+      caisse=> this.caisse = caisse
+    )
+  }
+
+
+  findAllClasses(): void {
+    this.$classes = this.classesService.findAll({
+      idEtablissement: this.localStorageService.getIdEtablissement()
+    });
+  }
+  findAlleModePaiement(): void {
+   this. modePaiements$ =  this.modepaiementService.findAll({
+      idEtablissement: this.localStorageService.getIdEtablissement()
+    })
   }
 
   findAll(): void {
-    this.caisseService.findAllCaisse({
+    this.paiementService.findAll({
+      idClasse: this.searchForm.value.classe,
+      nomEleve: this.searchForm.value.nomEleve,
+      modepayement: this.searchForm.value.modepaiement,
+      typepayement: this.searchForm.value.typePaiement,
+      agent: this.searchForm.value.agent,
+      dateDebut: this.searchForm.value.dateDebut,
+      dateFin: this.searchForm.value.dateFin,
       idEtablissement: this.idEtablissement,
-      active: this.searchForm.get('status').value ?? undefined,
-      ordreDeClassement: this.searchForm.get('order').value ?? undefined
-    }).pipe(take(1)).subscribe((res) => {
-      this.caisses = res;
-    });
-    this.max_items = this.searchForm.get('max_items').value ?? 5;
-    this.findOpenCaisse();
+      idCaisse: Number(this.activatedRoute.snapshot.params['id']),
+      idAnneeAcademique: this.localeStorageService.getAnneAcademique(),
+      ordreApartirDe: this.searchForm.value.order,
+      maxResult: this.searchForm.value.max_items,
+      page: this.page
+    }).subscribe((res: PagePaiementScolaritesDTO) => {
+      this.paiements = res
+    })
   }
 
-  findOpenCaisse(): void {
-    this.caisseService.findOpenCaisse(this.idEtablissement).subscribe((res) => {
-      this.getCaisseState(res);
-    });
+  onPageChange(selectedPage: number) {
+    this.page = selectedPage;
+    this.findAll();
   }
 
-  getCaisseState(dto: CaissesDTO): void {
-    this.caisseOpened = !!dto;
+  protected readonly open = open;
+  total: number = 1000000;
+
+  openDetails(paiement: PaiementScolaritesDTO) {
+
   }
 
+  return() {
+    history.back();
+  }
 }

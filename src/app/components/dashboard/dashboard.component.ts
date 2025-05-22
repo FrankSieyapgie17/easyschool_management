@@ -72,7 +72,7 @@ export class DashboardComponent {
         gradient: {
           shade: 'light',
           type: "vertical",
-          gradientToColors: ['#008FFB'],
+          gradientToColors: ['#008FFB','#DB2B39'],
           stops: [0, 100]
         }
       },
@@ -82,7 +82,7 @@ export class DashboardComponent {
     };
 
     this.chartCirculaireOptions = {
-      series: [250000, 700000, 100000,1000],
+      series: [250000, 700000, 100000,90000],
       chart: {
         type: 'donut',
         height: 350
