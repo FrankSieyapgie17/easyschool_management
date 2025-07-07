@@ -1,0 +1,57 @@
+<section class="section">
+  <app-pagetitle
+      [pagetitle]="'Fournisseur'"
+      [first]="'Fournisseurs'"
+      [second]="'Liste'"
+      [isActifFirst]="true"
+      [isActifSecond]="true"
+  ></app-pagetitle>
+
+  <div class="row ">
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-sm me-2 mb-2 button-color" (click)="openAddModal()" >
+        <i class="fa-solid fa-plus"></i>&nbsp;
+        Ajouter Categorie
+      </button>
+
+      <a href="#" class="btn  me-2 mb-2 " style="background-color: #ffc107; color: white; right: 30px;"><i
+        class="fa fa-download fa-sm text-white-50" ></i> {{'imprimer' |translate}} </a>
+      <button style="background-color: #DB2B39; color: white; right: 12px;" class="btn  me-2 mb-2 "  type="button">
+        <i
+          class="fa fa-arrow-circle-o-left"></i> {{ 'retour' | translate }}
+      </button>
+
+    </div>
+    <app-search-fournisseur (searchEvent)="handleSearch($event)"></app-search-fournisseur> <!--  -->
+  </div>
+
+  @if (fournisseur$ ;  as fournisseur) {
+    <ng-container>
+      <div class="content mt-4 mb-5">
+        <div class="container-fluid pe-0 ps-0">
+          <div class="card shadow card-solid">
+            <div class="card-header card-header-padding p-2">
+              <h6 class="float-start m-0 mt-1 ms-2 font-weight-bold">
+                Liste des Fournisseurs
+              </h6>
+              <span class="ms-2 badge button-color">({{fournisseur.length}})</span>
+            </div>
+            <div class="card-body p-0 bg-white">
+              @if (errorMsg) {
+                <div class="alert alert-danger">
+                  {{ errorMsg }}
+                </div>
+              }
+
+              <app-ligne-fournisseur
+                [fournisseurDtos]="fournisseur"
+                (editEvent)="handleUpdate($event)">
+              </app-ligne-fournisseur>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  }
+
+</section>

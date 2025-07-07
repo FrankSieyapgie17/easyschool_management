@@ -1,0 +1,53 @@
+<div [class]="articleDtos.length > 0 ? 'm-0' : 'p-3'">
+  @if(articleDtos && articleDtos.length > 0) {
+  <table class="table table-striped card-table table-hover table table-mobile-md">
+    <thead class="table-light  field-font-header">
+    <tr>
+      <th class="fw-bold" scope="col">Code</th>
+      <th class="fw-bold" scope="col">Image</th>
+      <th class="fw-bold" scope="col">Nom</th>
+      <th class="fw-bold" scope="col">PrixUnitaire</th>
+      <th class="fw-bold" scope="col">Marque</th>
+      <th class="fw-bold" scope="col">Quantite</th>
+      <th class="fw-bold" scope="col">Status</th>
+      <th class="fw-bold" scope="col">Categorie</th>
+      <th class="fw-bold text-center" scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody >
+      @for (article of articleDtos | paginate: { itemsPerPage: 50, currentPage: gridListings }; track article.id; let i = $index) {
+    <tr>
+      <td>{{ article.code }}</td>
+      <td><img [src]="article.image" class="img-fluid d-block mx-auto mb-3" style="height: 30px; width: 40px"></td>
+      <td>{{ article.nom }}</td>
+      <td>{{ article.prixUnitaire }}</td>
+      <td>{{ article.marque?.nomMarque }}</td>
+      <td>{{ article.quantite }}</td>
+      @if(article.actif) {
+      <td>Actif</td>
+      } @else {
+        <td>Inactif</td>
+      }
+      <td>{{ article.categorieDto?.nomCat }}</td>
+      <td >
+        <div class="dropdown">
+          <button class="btn btn-sm btn-success align-text-top pointer" (click)="updateModal(article)"
+                  title="Modifier">
+            <i class="fas fa-edit"></i>
+             {{'edit' | translate}}
+          </button>
+        </div>
+      </td>
+    </tr>
+    }
+    </tbody>
+  </table>
+  }
+</div>
+@if(articleDtos) {
+<div>
+  <div class="pagination-area text-center">
+    <pagination-controls (pageChange)="gridListings = $event"></pagination-controls>
+  </div>
+</div>
+}

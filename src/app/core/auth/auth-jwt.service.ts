@@ -4,22 +4,24 @@ import {LocalStorageService} from 'ngx-webstorage';
 
 import {Router} from '@angular/router';
 import {LocalStorageEnum} from '../../util/enum/LocalStorage.enum';
-import {AuthenticationApiService} from '../../../gs-api/src/services/authentication-api.service';
-import {LoginDTO} from '../../../gs-api/src/models/login-dto';
 import {isPlatformBrowser} from '@angular/common';
-import {EtablissementDTO} from "../../../gs-api/src/models/etablissement-dto";
-import {JwtTokenDTO} from "../../../gs-api/src/models/jwt-token-dto";
+import {AuthentificationRequest} from "../../../gs-api/src/models/authentification-request";
+import {AuthentificationResponse} from "../../../gs-api/src/models/authentification-response";
+import {LocalStorageSharedService} from "../../util/local-storage-shared.service";
+import {GestionStock1authService} from "../../../gs-api/src/services/gestion-stock-1auth.service";
+import {AuthenticationService} from "../../../Services/authentication.service";
 
 @Injectable({providedIn: 'root'})
 export class AuthServerProvider {
-  constructor(private authenticationService: AuthenticationApiService,
+  constructor(private authenticationService: AuthenticationService,
+              private localStorageService: LocalStorageSharedService,
               private $localStorage: LocalStorageService,
               private router: Router,
               @Inject(PLATFORM_ID) private platformId: Object) {
   }
 
-  loginUser(credentials: LoginDTO): Observable<EtablissementDTO[]> {
-    return this.authenticationService.authenticateAdministrator(credentials);
+  loginUser(credentials: AuthentificationRequest): Observable<any> {
+    return this.authenticationService.authLogin(credentials);
   }
 
 
@@ -27,14 +29,20 @@ export class AuthServerProvider {
     if (isPlatformBrowser(this.platformId)) {
       this.$localStorage.clear(LocalStorageEnum.TOKEN);
       localStorage.removeItem(LocalStorageEnum.LANGUAGE);
-      localStorage.removeItem(LocalStorageEnum.ID_ETABLISSEMENT);
-      localStorage.removeItem(LocalStorageEnum.JSON_ETABLISSEMENT);
-      localStorage.removeItem(LocalStorageEnum.JSON_INFO_ETABLISSEMENT);
       this.router.navigate(['']).then();
     }
   }
 
-  authenticateManager(body?: LoginDTO):Observable<JwtTokenDTO>{
-    return this.authenticationService.authenticateManager(body);
+  isAuthentificated(): boolean {
+    if (this.localStorageService.getToken()) {
+      return true;
+    }
+    this.router.navigate(['login']).then(() => {
+    });
+    return false;
+  }
+
+  authenticateManager(body?: AuthentificationRequest):Observable<AuthentificationResponse>{
+    return this.authenticationService.authLogin(body);
   }
 }

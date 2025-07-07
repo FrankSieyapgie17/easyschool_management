@@ -1,0 +1,226 @@
+<!-- add-marque.component.html -->
+<form role="form" [formGroup]="marqueForm" novalidate (ngSubmit)="onSubmit()">
+  <div class="modal-content" data-backdrop="false">
+
+    <!-- Header sans erreurs -->
+    @if(!errorMsg.length) {
+      <div class="modal-header p-3">
+        @if(!isEditMode) {
+          <h5 class="modal-title font-weight-bold">{{'Ajouter Marque' | translate}}</h5>
+        } @else {
+          <h5 class="modal-title font-weight-bold">{{'Editer Marque' | translate}}</h5>
+        }
+        <button type="button" class="btn-close me-1 p-1" aria-label="Close" (click)="cancel()"></button>
+      </div>
+    }
+
+    <!-- Header avec erreurs -->
+    @if(errorMsg.length) {
+      <div class="modal-header p-1">
+        <div class="p-3 alert alert-danger col-md-12">
+          <button type="button"
+                  class="btn-close me-1 p-1 float-end"
+                  aria-label="Close"
+                  (click)="cancel()"></button>
+          <h6 class="alert-heading">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Erreur(s) de validation
+          </h6>
+          @for(error of errorMsg; track $index) {
+            <div class="d-block mt-2">
+              <i class="bi bi-x-circle me-1"></i>
+              {{error}}
+            </div>
+          }
+          <!-- Bouton pour effacer les erreurs -->
+          <button type="button"
+                  class="btn btn-sm btn-outline-light mt-2"
+                  (click)="clearErrors()">
+            <i class="bi bi-x-lg me-1"></i>
+            Effacer les erreurs
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Corps du modal -->
+    <div class="modal-body p-4">
+      <div class="row">
+
+        <!-- Champ nom de marque -->
+        <div class="col-md-12 mb-4">
+          <div class="form-group">
+            <label class="control-label field-font pb-2 fw-bold" for="MarqueName">
+              <i class="bi bi-tag-fill me-1"></i>
+              {{'Nom de la marque' | translate}}
+              <span class="text-danger fw-bold pt-0 fs-5">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control field-font-header p-3"
+              name="nomMarque"
+              id="MarqueName"
+              placeholder="{{'Saisir le nom de la marque' | translate}}"
+              formControlName="nomMarque"
+              [class.is-invalid]="f['nomMarque'].invalid && (f['nomMarque'].dirty || f['nomMarque'].touched)"
+              [class.is-valid]="f['nomMarque'].valid && (f['nomMarque'].dirty || f['nomMarque'].touched)"
+
+              autocomplete="off"
+            />
+
+            <!-- Messages d'erreur pour le nom -->
+            @if(f['nomMarque'].invalid && (f['nomMarque'].dirty || f['nomMarque'].touched)) {
+              <div class="invalid-feedback">
+                @if(f['nomMarque'].errors?.['required']) {
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  <small>Le nom de la marque est requis</small>
+                }
+                @if(f['nomMarque'].errors?.['minlength']) {
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  <small>Le nom doit contenir au moins 2 caractères</small>
+                }
+                @if(f['nomMarque'].errors?.['maxlength']) {
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  <small>Le nom ne peut pas dépasser 50 caractères</small>
+                }
+              </div>
+            }
+
+            <!-- Message de succès pour le nom -->
+            @if(f['nomMarque'].valid && (f['nomMarque'].dirty || f['nomMarque'].touched)) {
+              <div class="valid-feedback">
+                <i class="bi bi-check-circle me-1"></i>
+                <small>Nom de marque valide</small>
+              </div>
+            }
+
+            <!-- Aide contextuelle
+            <small class="form-text text-muted mt-1">
+              <i class="bi bi-info-circle me-1"></i>
+              Le nom de la marque doit être unique et contenir entre 2 et 50 caractères
+            </small> -->
+          </div>
+        </div>
+
+        <!-- Champ statut actif -->
+        <div class="col-md-12 mb-4">
+          <div class="form-group">
+            <label class="control-label field-font pb-2 fw-bold" for="MarqueActif">
+              <i class="bi bi-toggle-on me-1"></i>
+              {{'Statut de la marque' | translate}}
+            </label>
+
+            <div class="form-check form-switch mt-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="MarqueActif"
+                formControlName="actif"
+              />
+              <label class="form-check-label" for="MarqueActif">
+                @if(f['actif'].value) {
+                  <span class="badge bg-success">
+                    <i class="bi bi-check-circle me-1"></i>
+                   actif
+                  </span>
+                } @else {
+                  <span class="badge bg-secondary">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Marque inactive
+                  </span>
+                }
+              </label>
+            </div>
+
+            <!-- Aide contextuelle pour le statut -->
+            <small class="form-text text-muted mt-1">
+              <i class="bi bi-info-circle me-1"></i>
+              @if(f['actif'].value) {
+                Cette marque sera visible et utilisable dans l'application
+              } @else {
+                Cette marque sera masquée et non utilisable dans l'application
+              }
+            </small>
+          </div>
+        </div>
+
+        <!-- Informations sur la marque (en mode édition) -->
+        @if(isEditMode && marque.id) {
+          <div class="col-md-12 mb-3">
+            <div class="card bg-light">
+              <div class="card-body p-3">
+                <h6 class="card-title">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Informations sur la marque
+                </h6>
+                <div class="row">
+                  <div class="col-md-6">
+                    <small class="text-muted">
+                      <strong>ID:</strong> {{ marque.id }}
+                    </small>
+                  </div>
+                  @if(marque.dateCreation) {
+                    <div class="col-md-6">
+                      <small class="text-muted">
+                        <strong>Créée le:</strong> {{ formatDate(marque.dateCreation)}}
+                      </small>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <!-- Footer avec boutons -->
+    <div class="modal-footer p-3 bg-light">
+      <div class="d-flex justify-content-between w-100">
+
+        <!-- Boutons à gauche -->
+        <div>
+          @if(hasUnsavedChanges) {
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-warning"
+              (click)="resetForm()">
+              <i class="bi bi-arrow-clockwise me-1"></i>
+              <span>Réinitialiser</span>
+            </button>
+          }
+        </div>
+
+        <!-- Boutons à droite -->
+        <div class="d-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-secondary"
+            (click)="cancel()">
+            <i class="bi bi-x-circle me-1"></i>
+            <span>{{'Annuler' | translate}}</span>
+          </button>
+
+          <button
+            type="submit"
+            [disabled]="!marqueForm.valid "
+            class="btn btn-sm"
+            [class.btn-success]="!isEditMode"
+            [class.btn-warning]="isEditMode">
+              <i class="bi bi-save me-1"></i>
+              @if(!isEditMode) {
+                <span>{{'Enregistrer' | translate}}</span>
+              } @else {
+                <span>{{'Editer' | translate}}</span>
+              }
+
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</form>

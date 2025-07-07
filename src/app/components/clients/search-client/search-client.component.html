@@ -1,0 +1,105 @@
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">Recherche Client</h5>
+        </div>
+
+        <div class="float-end">
+          <button class="btn btn-sm button-color me-2" (click)="refresh()">
+            <i class="fas fa-search"></i> Rechercher
+          </button>
+          <button class="btn btn-sm btn-secondary" (click)="reset()">
+            <i class="fas fa-undo"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <form [formGroup]="searchForm">
+              <div class="row">
+                <!-- Nom -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="nom">
+                      <i class="fas fa-user me-1"></i> Nom
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-2"
+                      placeholder="Rechercher par nom..."
+                      formControlName="nom"
+                      id="nom">
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="email">
+                      <i class="fas fa-envelope me-1"></i> Email
+                    </label>
+                    <input
+                      type="email"
+                      class="form-control p-2"
+                      placeholder="Rechercher par email..."
+                      formControlName="email"
+                      id="email">
+                  </div>
+                </div>
+
+                <!-- Numéro de téléphone -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="numTel">
+                      <i class="fas fa-phone me-1"></i>{{ 'Telephone' }}
+                    </label>
+                    <input type="tel" class="form-control p-1" placeholder="{{'numero de telephone' }}"
+                           formControlName="numTel" id="numTel">
+                  </div>
+                </div>
+              </div>
+
+                <div class="row">
+               <!-- @if(isClassement) {
+                <div class="col-md-4 mb-3" >
+                  <div class="form-group">
+                    <label class="control-label field-font" for="classement" formControlName="classement">
+                       Classement
+                    </label>
+                   <select id="classement" >
+                     <option [value]="1">actif</option>
+                     <option [value]="0">inactif</option>
+                     <option [value]="''">tout afficher</option>
+                   </select>
+                  </div>
+                </div>
+                } -->
+
+                <div class="col-md-3 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="limite">
+                      <i class="fas fa-list-ol me-1"></i> resultat max
+                    </label>
+                    <select class="form-select p-2" formControlName="limite" id="limite">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                      <option value="tous">Tous</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -15,6 +15,10 @@ import {
   ApexMarkers,
   ApexPlotOptions
 } from 'ng-apexcharts';
+import {ClientDto} from "../../../gs-api/src/models/client-dto";
+import {Observable} from "rxjs";
+import {ProduitsDto} from "../../../gs-api/src/models/produits-dto";
+import {VenteDto} from "../../../gs-api/src/models/vente-dto";
 @Component({
   selector: 'app-dasboard',
   standalone: true,
@@ -28,13 +32,17 @@ export class DashboardComponent {
   public chartOptions: Partial<ChartOptions>;
   public chartCirculaireOptions: Partial<ChartCirculaireOptions>;
 
+  clients$: ClientDto[] = [];
+  produits$: ProduitsDto[] = [];
+  vente$: VenteDto[] = [];
+
   constructor() {
 
 
     this.chartOptions = {
       series: [
         {
-          name: 'Total Paiements',
+          name: 'Total Vente',
           data: [850000, 970000, 1020000, 880000, 940000, 1100000, 1250000, 980000, 1050000, 1170000, 1340000, 1230000]
         }
       ],
@@ -46,7 +54,7 @@ export class DashboardComponent {
         }
       },
       title: {
-        text: 'Tendance des Paiements - 12 derniers mois',
+        text: 'Tendance des Ventes - 12 derniers mois',
         align: 'center',
         style:{
           color: '#5a5c69'

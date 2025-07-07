@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import {P404Component} from "./components/error-pages/404.component";
-import {LoginComponent} from "./components/login/login.component";
+import {LoginComponent} from "./components/auhtenticationPage/login/login.component";
 import {DefaultLayoutComponent} from "./containers";
 
 export const routes: Routes = [
@@ -10,7 +10,7 @@ export const routes: Routes = [
     pathMatch: 'full',
     data: {
       seo: {
-        title: 'Login | Easyschool',
+        title: 'Login | 2FMOTO',
         meta: {
           description: 'Page d\'authentification',
         },
@@ -23,7 +23,7 @@ export const routes: Routes = [
     data: {
       title: 'Page 400',
       seo: {
-        title: 'Page 400 | easyschool  '
+        title: 'Page 400 | 2FMOTO  '
       }
     }
   },
@@ -33,7 +33,7 @@ export const routes: Routes = [
     data: {
       title: 'Login',
       seo: {
-        title: 'Login | Easyschool ',
+        title: 'Login | 2FMOTO ',
         meta: {
           description: 'Page d\'authentification',
         },

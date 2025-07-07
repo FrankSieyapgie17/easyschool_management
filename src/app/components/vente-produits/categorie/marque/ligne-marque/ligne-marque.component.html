@@ -1,0 +1,87 @@
+<div class="table-responsive mt-3" *ngIf="marqueDtos.length > 0">
+  <table class="table table-striped card-table table-hover table table-mobile-md">
+    <thead class="table-light field-font-header">
+    <tr>
+      <th class="fw-bold" scope="col">No</th>
+      <th class="fw-bold" scope="col">Nom</th>
+      <th class="fw-bold" scope="col">Statut</th>
+      <th class="fw-bold" scope="col">Creation</th>
+      <th class="fw-bold text-center" scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+      @if (marqueDtos && marqueDtos.length > 0) {
+        @for (marque of marqueDtos | paginate: {itemsPerPage:50, currentPage: gridListings} ; track marque.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ marque.nomMarque != null ? marque.nomMarque: '-'}}</td>
+            @if(marque.actif)  {
+            <td>Actif</td>
+            } @else {
+            <td>Inactif</td>
+            }
+            <td>
+              <small class="text-muted">
+                {{ formatDate(marque.dateCreation) }}
+              </small>
+            </td>
+
+            <td class="text-center">
+              <button
+                class="btn btn-sm btn-warning me-1"
+                (click)="editMarque(marque)"
+                title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteMarque(marque)"
+                title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <div class="text-muted">
+              <i class="fa fa-inbox fa-2x mb-2"></i>
+              <p>Aucune donnée disponible</p>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination-area text-center">
+  <pagination-controls (pageChange)="gridListings = $event"></pagination-controls>
+</div>
+
+<!-- Modal de confirmation de suppression -->
+@if (showDeleteModal) {
+  <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmer la suppression</h5>
+          <button type="button" class="btn-close" (click)="cancelDelete()"></button>
+        </div>
+        <div class="modal-body">
+          <p>Êtes-vous sûr de vouloir supprimer la catégorie <strong>{{ marqueToDelete?.nomMarque }}</strong> ?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cancelDelete()">
+            Annuler
+          </button>
+          <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+

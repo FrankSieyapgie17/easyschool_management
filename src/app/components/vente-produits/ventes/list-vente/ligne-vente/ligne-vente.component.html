@@ -1,0 +1,84 @@
+<!-- categorie-ligne.component.html -->
+<div class="table-responsive">
+  <table class="table table-hover table-striped table-bordered">
+    <thead class="table-white">
+    <tr>
+      <th class="fw-bold" scope="col">No</th>
+      <th class="fw-bold" scope="col">Client</th>
+      <th class="fw-bold" scope="col">Total</th>
+      <th class="fw-bold" scope="col">Status</th>
+      <th class="fw-bold" scope="col">Date Création</th>
+      <th class="fw-bold text-center" scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+      @if (venteDtos && venteDtos.length > 0) {
+        @for (vente of venteDtos | paginate: {itemsPerPage:50, currentPage: gridListings} ; track vente.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <strong>{{ vente.client?.nom || 'N/A' }}</strong>
+            </td>
+            <td>
+              <span class="text-muted">
+                {{ vente.totalVente || 'Aucune description' }}
+              </span>
+            </td>
+            <td>
+               <span class="badge"
+                     [ngClass]="{
+                            'bg-success': vente.statut === 'VENDU',
+                            'bg-warning': vente.statut === 'EN_COURS',
+                            'bg-danger': vente.statut === 'ANNULER'
+                          }">
+                      {{ vente.statut }}
+                    </span>
+            </td>
+            <td>
+              <small class="text-muted">
+                {{ formatDate(vente.dateVente) }}
+              </small>
+            </td>
+            <td class="text-center">
+              <div class="btn-group" role="group">
+                @if(vente.statut === 'EN_COURS') {
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="updateVente(vente)"
+                    title="Modifier">
+                    <i class="fa fa-edit"></i>
+                    edit
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-info"
+                  (click)="viewCategorie(vente)"
+                  title="Details">
+                  <i class="fa fa-eye"></i>
+                  voir
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <div class="text-muted">
+              <i class="fa fa-inbox fa-2x mb-2"></i>
+              <p>Aucune donnée disponible</p>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination-area text-center">
+  <pagination-controls (pageChange)="gridListings = $event"></pagination-controls>
+</div>
+
+

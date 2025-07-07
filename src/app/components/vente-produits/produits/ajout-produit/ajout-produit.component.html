@@ -1,0 +1,160 @@
+<div>
+  <div class="modal-header bg-primary text-white">
+    <h5 class="modal-title" id="produitModalLabel">
+      <i class="bi bi-box-seam me-2"></i>
+      {{ isEditMode ? 'Modification du produit' : 'Ajout d\'un nouveau produit' }}
+    </h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="cancel()"></button>
+  </div>
+
+  <form [formGroup]="produitForm" novalidate (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+      <div class="row g-3">
+        <!-- Nom -->
+        <div class="col-md-6">
+          <label class="form-label">Nom<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-tag"></i></span>
+            <input type="text" class="form-control" formControlName="nom" placeholder="Nom du produit">
+          </div>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="col-md-6">
+          <label class="form-label">Catégorie<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-list-ul"></i></span>
+            <select class="form-select" formControlName="categorieId">
+              <option value="null" disabled>Sélectionnez une catégorie</option>
+              @for(cat of listCategorie; track $index) {
+                <option [value]="cat.id" [selected]="isEditMode && cat.id === selectedProduct?.categorieDto.id">
+                  {{ cat.nomCat }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Marque -->
+        <div class="col-md-6">
+          <label class="form-label">Marque<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-bookmark"></i></span>
+            <select class="form-select" formControlName="marqueId">
+              <option value="null" disabled>Sélectionnez une marque</option>
+              @for(marque of listMarque; track $index) {
+                <option [value]="marque.id" [selected]="isEditMode && marque.id === selectedProduct?.marque.id">
+                  {{ marque.nomMarque }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Prix unitaire -->
+        <div class="col-md-6">
+          <label class="form-label">Prix unitaire<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-currency-euro"></i></span>
+            <input type="number" class="form-control" formControlName="prixUnitaire" placeholder="0.00" step="0.01">
+          </div>
+        </div>
+
+        <!-- Quantité -->
+        <div class="col-md-6">
+          <label class="form-label">Quantité en stock<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-boxes"></i></span>
+            <input type="number" class="form-control" formControlName="quantite" placeholder="0">
+          </div>
+        </div>
+
+        <!-- Quantité seuil -->
+        <div class="col-md-6">
+          <label class="form-label">Quantité seuil<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-exclamation-triangle"></i></span>
+            <input type="number" class="form-control" formControlName="quantiteSeuil" placeholder="0">
+          </div>
+        </div>
+
+        <!-- Statut -->
+        <div class="col-md-6">
+          <label class="form-label">Statut<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+            <select class="form-select" formControlName="status">
+              <option [ngValue]="true">Disponible</option>
+              <option [ngValue]="false">Indisponible</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-text-paragraph"></i></span>
+            <textarea class="form-control" rows="3" formControlName="description" placeholder="Description du produit"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image -->
+
+    <div class="row mb-3 mt-3 ms-1">
+        <div class="col-md-6">
+          <div class="form-group profile-box">
+            <div class="file-upload">
+              <input (change)="selectFiles($event)" class="d-none mt-3" id="file1" type="file" accept="image/*">
+
+              <div class="row ">
+                <div class="col-4 m-0 p-0">
+                  <label for="file1">
+                            <span class="btn btn-sm button-color w-100">
+                               <em class="bi bi-arrow-bar-up"></em>&nbsp; {{'Selectionner l\'image'}}
+                            </span>
+                  </label>
+                </div>
+                <div class="col-5 m-0 p-0">
+                  @if (fileName=='') {
+                    <label class="text-center"> {{'image.notFound'}}</label>
+                  }
+                  @if (fileName!='') {
+                    <label class="text-center"> {{fileName}}</label>
+                  }
+                </div>
+              </div>
+
+            </div>
+            @if (!imageProfileDisplay) {
+              <img alt="logo" src="assets/img/logo22.png" style="width: 25%; height: 25%"/>
+            }
+            @if (imageProfileDisplay) {
+              <img [src]="imageProfileDisplay" alt="..."
+                   class="avatar-img mb-4 mt-4" style="width: 43%; height: 43%"/>
+            }
+          </div>
+        </div>
+      </div>
+
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <i class="bi bi-x-circle me-1"></i> Annuler
+      </button>
+      <button type="submit" class="btn btn-primary ms-2" [disabled]="produitForm.invalid" [class.btn-success]="!isEditMode"
+              [class.btn-warning]="isEditMode">
+
+        <i class="bi bi-save me-1"></i>
+        @if(!isEditMode) {
+          <span>{{'Enregistrer' | translate}}</span>
+        } @else {
+          <span>{{'Mettre à jour' | translate}}</span>
+        }
+       <!-- {{ isEditMode ? '' : 'Enregistrer' }} -->
+      </button>
+    </div>
+  </form>
+</div>

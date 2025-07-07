@@ -1,13 +1,40 @@
 body {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
   background-color: #f8f9fc;
 }
 
 .sidebar {
   background-color: #002b5c;
   min-height: 100vh;
-  width: 220px;
+  width: 250px;
   color: white;
   transition: all 0.3s ease-in-out;
+  z-index: 1000;
+  position: sticky;
+  overflow-y: auto; /* Permet le défilement */
+  scrollbar-width: none; /* Pour Firefox */
+  -ms-overflow-style: none;
+}
+
+//.footer {
+//  background-color: #e9f1fb;
+//  padding: 10px;
+//  text-align: center;
+//  width: calc(100% - 250px);
+//  flex-shrink: 0;
+//}
+
+.footer {
+  background-color: #e9f1fb;
+  padding: 10px;
+  text-align: center;
+  width: calc(100%);
+ // margin-left: 250px; /* Ajout crucial pour décaler le footer */
+  flex-shrink: 0;
+  position: fixed; /* Ou 'sticky' selon votre besoin */
+  bottom: 0;
   z-index: 1000;
 }
 
@@ -51,6 +78,12 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
+
+  //max-height: calc(100vh - 60px - 50px);
+
+  overflow-y: auto; /* Pour le défilement vertical */
+
+
 }
 
 @media (max-width: 1256.98px) {
@@ -80,16 +113,23 @@ body {
   color: white;
   z-index: 1050;
   position: fixed !important;
-}
-
-.footer {
-  background-color: #e9f1fb;
-  padding: 10px;
-  text-align: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
 }
 
 .main-content {
+  margin-top: 60px;
   padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh);
+  overflow-y: auto; /* Permet le défilement */
+  scrollbar-width: none; /* Pour Firefox */
+  -ms-overflow-style: none;
+  height: calc(100vh);
 }
 
 .tendance-paeiment {

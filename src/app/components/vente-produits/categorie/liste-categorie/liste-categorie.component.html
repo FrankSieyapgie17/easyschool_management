@@ -1,0 +1,60 @@
+<!-- liste-categorie.component.html -->
+<section class="section">
+
+  <app-pagetitle [pagetitle]="'Catégories'"
+                 [first]="'Catégories'"
+                 [second]="'Liste'"
+                 [isActifFirst]="true"
+                 [isActifSecond]="true">
+
+  </app-pagetitle>
+
+  <div class="row">
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-sm me-2 mb-2 button-color" (click)="openModal()">
+        <i class="fa-solid fa-plus"></i>&nbsp;
+        Ajouter Categorie
+      </button>
+
+<!--      <a href="#" class="btn me-2 mb-2" style="background-color: #ffc107; color: white; right: 30px;">-->
+<!--        <i class="fa fa-download fa-sm text-white-50"></i> Imprimer-->
+<!--      </a>-->
+
+      <button style="background-color: #DB2B39; color: white; right: 12px;" class="btn me-2 mb-2" type="button" routerLink="/dashboard">
+        <i class="fa-solid fa-rotate-left"></i>
+        Retour
+      </button>
+    </div>
+
+    <app-search-categorie (searchEvent)="handleSearch($event)"></app-search-categorie>
+
+    @if (category$ | async; as category) {
+      <ng-container>
+        <div class="content mt-4 mb-5">
+          <div class="container-fluid pe-0 ps-0">
+            <div class="card shadow card-solid">
+              <div class="card-header card-header-padding p-2">
+                <h6 class="float-start m-0 mt-1 ms-2 font-weight-bold">
+                  Liste des Catégories
+                </h6>
+                <span class="ms-2 badge button-color">({{category.length}})</span>
+              </div>
+              <div class="card-body p-0 bg-white">
+                @if (errorMsg) {
+                  <div class="alert alert-danger">
+                    {{ errorMsg }}
+                  </div>
+                }
+
+                <app-categorie-ligne
+                  [categorieDtos]="category"
+                  (updateResult)="handleUpdate($event)">
+                </app-categorie-ligne>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    }
+  </div>
+</section>

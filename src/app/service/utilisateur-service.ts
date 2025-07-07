@@ -1,52 +1,60 @@
 import {Injectable} from '@angular/core';
-import {Observable} from 'rxjs';
-import {UtilisateursClassesApiService} from "../../gs-api/src/services/utilisateurs-classes-api.service";
-import {UtilisateurApiService} from "../../gs-api/src/services/utilisateur-api.service";
-import {UtilisateurCriteria} from "../../gs-api/src/models/utilisateur-criteria";
-import {UtilisateursClassesCriteria} from "../../gs-api/src/models/utilisateurs-classes-criteria";
-import {UtilisateursClassesDTO} from "../../gs-api/src/models/utilisateurs-classes-dto";
+import {GestionStock1utilisateurService} from "../../gs-api/src/services/gestion-stock-1utilisateur.service";
+import {UtilisateurDto} from "../../gs-api/src/models/utilisateur-dto";
+import {GestionStock1authService} from "../../gs-api/src/services/gestion-stock-1auth.service";
+import {HttpClient} from "@angular/common/http";
+import {environment} from "../../environments/environment";
+import {Observable} from "rxjs";
+import {ChandePasswordDto} from "../../gs-api/src/models/chande-password-dto";
+import {UtilisateurRoleDto} from "../../gs-api/src/models/utilisateur-role-dto";
 
 @Injectable({
   providedIn: 'root'
 })
 export class UtilisateurService {
 
-  constructor(private utilisateurService: UtilisateurApiService,
-              private utilisateurClasseService: UtilisateursClassesApiService) {
+  private apiUrl: string = `${environment.configs.backend}/gestion_stock_1/utilisateur`;
+  constructor(private utilisateurService: GestionStock1utilisateurService,
+              private http: HttpClient) {}
+
+  save(dto: UtilisateurDto) {
+    return this.utilisateurService.creerUser(dto);
   }
 
-  save(params: UtilisateurApiService.SaveParams) {
-    return this.utilisateurService.save(params);
+  /*existsLogin(login: string) {
+    return this.utilisateurService.(login);
   }
 
-  update(params: UtilisateurApiService.UpdateParams) {
-    return this.utilisateurService.update(params);
-  }
-
-  findAll(body?: UtilisateurCriteria) {
-    return this.utilisateurService.findAll(body);
-  }
-  updateAccontInfo(params: UtilisateurApiService.UpdateAccontInfoParams) {
-    return this.utilisateurService.updateAccontInfo(params);
-  }
-
-  existsLogin(login: string) {
-    return this.utilisateurService.existsByLogin(login);
-  }
+   */
 
   getCurrentUser() {
     return this.utilisateurService.getCurrentUser();
   }
 
-  findAllEtablissementsOfUser(idUser: number) {
-    return this.utilisateurService.findAllEtablissementsOfUser(idUser);
+  getAllUtilisateurs(): Observable<UtilisateurDto[]> {
+    return this.http.get<UtilisateurDto[]>(`${this.apiUrl}/listeUtilisateur`);
   }
 
-  assignClasseToUser(params: UtilisateursClassesApiService.CreateParams): Observable<string> {
-    return this.utilisateurClasseService.create(params);
+  getUtilisateurById(id: number): Observable<UtilisateurDto> {
+    return this.http.get<UtilisateurDto>(`${this.apiUrl}/getIdUtilisateur/${id}`);
   }
 
-  findAllAssignedClasses(body?: UtilisateursClassesCriteria): Observable<UtilisateursClassesDTO[]> {
-    return this.utilisateurClasseService.findAll(body);
+  updateUtilisateur(utilisateur: UtilisateurDto): Observable<string> {
+    return this.http.patch('/gestiondestock/v1/utilisateur/updateUtilisateur', utilisateur, {
+      responseType: 'text'
+    });
   }
+
+
+  resetPassword(login: string): Observable<string> {
+    return this.http.get(`${this.apiUrl}/resetPasswordUtilisateur/${login}`, { responseType: 'text' });
+  }
+
+  findByLogin(login: string): Observable<UtilisateurDto> {
+    return this.http.get<UtilisateurDto>(`${this.apiUrl}/findByLoginUtilisateur/${login}`);
+  }
+
+  changePasswordUtilisateur(data: ChandePasswordDto): Observable<string> {
+    return this.http.post<string>(`${this.apiUrl}/changePasswordUtilisateur`, data);}
+
 }

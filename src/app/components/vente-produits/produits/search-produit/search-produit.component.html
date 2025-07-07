@@ -1,0 +1,121 @@
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">Recherche Produits</h5>
+        </div>
+
+        <div class="float-end">
+          <button class="btn btn-sm button-color me-2" (click)="refresh()">
+            <i class="fas fa-search"></i> Rechercher
+          </button>
+          <button class="btn btn-sm btn-secondary" (click)="onReset()">
+            <i class="fas fa-undo"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <form [formGroup]="searchForm">
+              <div class="row">
+                <!-- Nom -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="nom">
+                      <i class="fas fa-user me-1"></i> Nom
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-2"
+                      placeholder="Rechercher par nom..."
+                      formControlName="nom"
+                      id="nom">
+                  </div>
+                </div>
+
+                <!-- code -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="code">
+                      <i class="fas fa-barcode"></i> Code
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-2"
+                      placeholder="Rechercher par email..."
+                      formControlName="code"
+                      id="code">
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="limite">
+                      <i class="fas fa-list-ol me-1"></i> resultat max
+                    </label>
+                    <select class="form-select p-2" formControlName="limite" id="limite">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                      <option value="tous">Tous</option>
+                    </select>
+                  </div>
+                </div>
+
+
+              <div class="row">
+
+                <div class="col-md-4 mb-3">
+                  <label for="marqueNom" class="form-label">{{ 'Marque' | translate }}</label>
+                  <ng-select
+                    formControlName="marqueNom"
+                    [placeholder]="'nom de la marque' | translate"
+                    [clearable]="true"
+                    [searchable]="true"
+                    id="marqueNom"
+                    class="form-select">
+                    @for (marque of listMarques; track marque.id) {
+                      <ng-option [value]="marque.id">{{ marque.nomMarque }}</ng-option>
+                    }
+                  </ng-select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label for="statut" class="form-label">{{ 'Status' | translate }}</label>
+                  <select id="statut" class="form-select" formControlName="statut">
+                    <option [value]="true">{{ 'actif' | translate }}</option>
+                    <option [value]="false">{{ 'inactif' | translate }}</option>
+                    <option value="">{{ 'Tous' | translate }}</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label for="categorieNom" class="form-label">{{ 'Categorie' | translate }}</label>
+                  <ng-select
+                    formControlName="categorieNom"
+                    [placeholder]="'nom de la categorie' | translate"
+                    [clearable]="true"
+                    [searchable]="true"
+                    id="categorieNom"
+                    class="form-select">
+                    @for (category of listCategorie; track category.id) {
+                      <ng-option [value]="category.id">{{ category.nomCat }}</ng-option>
+                    }
+                  </ng-select>
+                </div>
+
+              </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

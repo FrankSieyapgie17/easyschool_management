@@ -1,0 +1,251 @@
+<!-- inscription.component.html avec icônes de validation -->
+<div class="modal-header bg-primary text-white">
+  <h5 class="modal-title">
+    <i class="bi bi-person-plus me-2"></i>Formulaire d'inscription
+  </h5>
+  <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="dismissModal()"></button>
+</div>
+
+<form [formGroup]="utilisateurForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+  <div class="modal-body">
+    <!-- Nom -->
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom<span class="text-danger">*</span></label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-person"></i></span>
+        <input type="text" id="nom" class="form-control" formControlName="nom"
+               placeholder="Ex: Mbopda " minlength="2" required
+               [ngClass]="{
+                 'is-invalid': utilisateurForm.get('nom')?.touched && utilisateurForm.get('nom')?.invalid,
+                 'is-valid': utilisateurForm.get('nom')?.touched && utilisateurForm.get('nom')?.valid
+               }">
+        <!-- Icône de validation -->
+        @if(utilisateurForm.get('nom')?.touched) {
+          <span class="input-group-text">
+            @if(utilisateurForm.get('nom')?.valid) {
+              <i class="bi bi-check-circle-fill text-success"></i>
+            } @else {
+              <i class="bi bi-x-circle-fill text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      <div class="invalid-feedback">
+        @if(utilisateurForm.get('nom')?.errors?.['required']) {
+          <span>Veuillez entrer votre nom</span>
+        }
+        @if(utilisateurForm.get('nom')?.errors?.['minlength']) {
+          <span>Minimum 2 caractères</span>
+        }
+      </div>
+      @if(utilisateurForm.get('nom')?.touched && utilisateurForm.get('nom')?.valid) {
+        <div class="valid-feedback d-block">
+          <span>Nom valide ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Login -->
+    <div class="mb-3">
+      <label for="login" class="form-label">Login<span class="text-danger">*</span></label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+        <input type="text" id="login" class="form-control" formControlName="login"
+               placeholder="Ex: frank" minlength="2" required
+               [ngClass]="{
+                 'is-invalid': utilisateurForm.get('login')?.touched && utilisateurForm.get('login')?.invalid,
+                 'is-valid': utilisateurForm.get('login')?.touched && utilisateurForm.get('login')?.valid
+               }">
+        @if(utilisateurForm.get('login')?.touched) {
+          <span class="input-group-text">
+            @if(utilisateurForm.get('login')?.valid) {
+              <i class="bi bi-check-circle-fill text-success"></i>
+            } @else {
+              <i class="bi bi-x-circle-fill text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      <div class="invalid-feedback">
+        @if(utilisateurForm.get('login')?.errors?.['required']) {
+          <span>Veuillez entrer votre login</span>
+        }
+        @if(utilisateurForm.get('login')?.errors?.['minlength']) {
+          <span>Minimum 2 caractères</span>
+        }
+      </div>
+      @if(utilisateurForm.get('login')?.touched && utilisateurForm.get('login')?.valid) {
+        <div class="valid-feedback d-block">
+          <span>Login valide ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+        <input type="email" id="email" class="form-control" formControlName="email"
+               placeholder="email@exemple.com" required
+               [ngClass]="{
+                 'is-invalid': utilisateurForm.get('email')?.touched && utilisateurForm.get('email')?.invalid,
+                 'is-valid': utilisateurForm.get('email')?.touched && utilisateurForm.get('email')?.valid
+               }">
+        @if(utilisateurForm.get('email')?.touched) {
+          <span class="input-group-text">
+            @if(utilisateurForm.get('email')?.valid) {
+              <i class="bi bi-check-circle-fill text-success"></i>
+            } @else {
+              <i class="bi bi-x-circle-fill text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      <div class="invalid-feedback">
+        @if(utilisateurForm.get('email')?.errors?.['required']) {
+          <span>Veuillez entrer votre email</span>
+        }
+        @if(utilisateurForm.get('email')?.errors?.['email']) {
+          <span>Email invalide</span>
+        }
+      </div>
+      @if(utilisateurForm.get('email')?.touched && utilisateurForm.get('email')?.valid) {
+        <div class="valid-feedback d-block">
+          <span>Email valide ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="mb-3">
+      <label for="password" class="form-label">Mot de passe<span class="text-danger">*</span></label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        <input type="password" id="password" class="form-control" formControlName="password"
+               placeholder="••••••" minlength="6" required
+               [ngClass]="{
+                 'is-invalid': utilisateurForm.get('password')?.touched && utilisateurForm.get('password')?.invalid,
+                 'is-valid': utilisateurForm.get('password')?.touched && utilisateurForm.get('password')?.valid
+               }"
+               (input)="evaluatePasswordStrength(utilisateurForm.get('password')?.value || '')"
+        >
+        @if(utilisateurForm.get('password')?.touched) {
+          <span class="input-group-text">
+            @if(utilisateurForm.get('password')?.valid) {
+              <i class="bi bi-check-circle-fill text-success"></i>
+            } @else {
+              <i class="bi bi-x-circle-fill text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      <div class="invalid-feedback">
+        @if(utilisateurForm.get('password')?.errors?.['required']) {
+          <span>Veuillez entrer un mot de passe</span>
+        }
+        @if(utilisateurForm.get('password')?.errors?.['minlength']) {
+          <span>Minimum 6 caractères</span>
+        }
+        @if(utilisateurForm.get('password')?.errors?.['pattern']) {
+          <span>Le mot de passe doit contenir une majuscule, une minuscule, un chiffre et un symbole</span>
+        }
+      </div>
+
+      <!-- Barre de force du mot de passe -->
+      @if(passwordStrengthLabel) {
+        <div class="mt-2">
+          <div class="progress" style="height: 5px;">
+            <div class="progress-bar" [ngClass]="passwordStrengthClass" [style.width.%]="passwordStrength"></div>
+          </div>
+          <small class="text-muted">{{ passwordStrengthLabel }}</small>
+        </div>
+      }
+
+      @if(utilisateurForm.get('password')?.touched && utilisateurForm.get('password')?.valid) {
+        <div class="valid-feedback d-block">
+          <span>Mot de passe valide ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3">
+      <label for="tel" class="form-label">Téléphone</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+        <input type="tel" id="tel" class="form-control" formControlName="tel"
+               placeholder="+1234567890"
+               [ngClass]="{
+                 'is-valid': utilisateurForm.get('tel')?.touched && utilisateurForm.get('tel')?.valid && utilisateurForm.get('tel')?.value
+               }">
+        @if(utilisateurForm.get('tel')?.touched && utilisateurForm.get('tel')?.value) {
+          <span class="input-group-text">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </span>
+        }
+      </div>
+      @if(utilisateurForm.get('tel')?.touched && utilisateurForm.get('tel')?.value) {
+        <div class="valid-feedback d-block">
+          <span>Téléphone saisi ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Rôles -->
+    <div class="mb-3">
+      <label class="form-label">Rôles</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+        <select class="form-select" multiple formControlName="roles"
+                [ngClass]="{
+              'is-valid': utilisateurForm.get('roles')?.touched && utilisateurForm.get('roles')?.value
+            }">
+          @for(role of roles; track role?.id) {
+            @if(role) {
+              <option [ngValue]="role">{{role.libelle}}</option>
+            }
+          }
+        </select>
+        @if(utilisateurForm.get('roles')?.touched && utilisateurForm.get('roles')?.value) {
+          <span class="input-group-text">
+        <i class="bi bi-check-circle-fill text-success"></i>
+      </span>
+        }
+      </div>
+      @if(utilisateurForm.get('roles')?.touched && utilisateurForm.get('roles')?.value) {
+        <div class="valid-feedback d-block">
+          <span>{{utilisateurForm.get('roles')?.value}} rôle(s) sélectionné(s) ✓</span>
+        </div>
+      }
+    </div>
+
+    <!-- Photo -->
+    <div class="mb-3">
+      <label for="photo" class="form-label">Photo</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-image"></i></span>
+        <input type="file" id="photo" class="form-control" accept="image/*" (change)="onFileChange($event)">
+        @if(selectedFile) {
+          <span class="input-group-text">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </span>
+        }
+      </div>
+      @if(selectedFile) {
+        <div class="valid-feedback d-block">
+          <span>Fichier sélectionné: {{selectedFile.name}} ✓</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="dismissModal()">
+      <i class="bi bi-x-circle me-1"></i> Annuler
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="utilisateurForm.invalid">
+      <i class="bi bi-check-circle me-1"></i> Enregistrer
+    </button>
+  </div>
+</form>

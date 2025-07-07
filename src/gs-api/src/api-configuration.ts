@@ -8,7 +8,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class ApiConfiguration {
-  rootUrl: string = 'http://localhost:9080';
+  rootUrl: string = 'http://localhost:8090';
 }
 
 export interface ApiConfigurationInterface {

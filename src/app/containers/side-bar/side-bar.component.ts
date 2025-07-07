@@ -1,5 +1,6 @@
-import {Component} from '@angular/core';
+import {Component, signal} from '@angular/core';
 import {RouterLink} from "@angular/router";
+import {AuthItems, MenuItems, PagesItems} from "./nav-bar";
 
 @Component({
   selector: 'app-side-bar',
@@ -12,4 +13,29 @@ import {RouterLink} from "@angular/router";
 })
 export class SideBarComponent{
 
+ private openMenus = signal<Set<string>>(new Set());
+
+  menuItems = MenuItems;
+  pagesItems= PagesItems;
+  authItems = AuthItems;
+
+
+  toggleMenu(menuId: string) {
+    const currentOpenMenus = this.openMenus();
+    const newOpenMenus = new Set(currentOpenMenus);
+
+    if (newOpenMenus.has(menuId)) {
+      newOpenMenus.delete(menuId);
+    } else {
+      newOpenMenus.add(menuId);
+    }
+
+    this.openMenus.set(newOpenMenus);
+  }
+
+  isMenuOpen(menuId: string): boolean {
+    return this.openMenus().has(menuId);
+  }
+
 }
+

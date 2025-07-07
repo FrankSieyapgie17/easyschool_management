@@ -1,0 +1,129 @@
+.sidebar {
+  background-color: #004b93;
+  height: 100vh;
+  margin-top: 30px;
+  overflow-y: auto;
+}
+
+
+
+.sidebar-content {
+  padding: 20px 0;
+}
+
+.menu-section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  padding: 0 20px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #7f8c8d;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-link, .menu-toggle {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: all 0.3s;
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-link:hover, .menu-toggle:hover {
+  background-color: #004b93;
+  color: #fff;
+}
+
+.menu-link.active, .menu-toggle.active {
+  background-color: #004b93;
+  color: #fff;
+}
+
+.menu-icon, .submenu-icon {
+  margin-right: 12px; /* Ajustez cet espacement selon vos besoins */
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.menu-label, .submenu-label {
+  flex-grow: 1;
+}
+
+.chevron {
+  margin-left: 8px; /* Espacement entre le label et le chevron */
+  transition: transform 0.3s;
+  font-size: 12px;
+}
+
+.chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #004b93;
+  overflow: hidden;
+}
+
+.submenu-item {
+  position: relative;
+}
+
+.submenu-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px 10px 50px; /* Ajustez le padding left pour l'indentation */
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.submenu-link:hover {
+  background-color: #004b93;
+  color: #fff;
+}
+
+.submenu-link.active {
+  background-color: #004b93;
+  color: #fff;
+}
+
+.logout-link {
+  color: #e74c3c;
+}
+
+.logout-link:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* Suppression des points devant les icônes */
+.menu-list, .submenu {
+  list-style-type: none;
+}
+
+/* Ajustement spécifique pour l'icône de dropdown */
+.menu-toggle .chevron {
+  margin-left: 15px; /* Augmentez cette valeur pour plus d'espace */
+}

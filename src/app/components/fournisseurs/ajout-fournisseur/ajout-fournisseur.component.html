@@ -1,0 +1,276 @@
+<!-- Template corrigé pour NgBootstrap - Supprimez les div modal et modal-dialog -->
+
+<div class="modal-header text-white" [ngClass]="isEditMode ? 'bg-warning' : 'bg-primary'">
+  <h5 class="modal-title" id="ajoutFournisseurModalLabel">
+    <i class="fas me-2" [ngClass]="isEditMode ? 'fa-user-edit' : 'fa-user-plus'"></i>
+    {{ isEditMode ? 'Formulaire de modification de fournisseur' : 'Formulaire d\'ajout de fournisseur' }}
+  </h5>
+  <button type="button" class="btn-close btn-close-white" (click)="cancel()" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="Fournisseurform" (ngSubmit)="onSubmit()">
+    <!-- Nom -->
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-user text-muted"></i>
+        </span>
+        <input type="text"
+               id="nom"
+               class="form-control"
+               formControlName="nom"
+               required
+               minlength="2"
+               placeholder="Nom"
+               [ngClass]="{'is-invalid': Fournisseurform.get('nom')?.touched && !Fournisseurform.get('nom')?.valid, 'is-valid': Fournisseurform.get('nom')?.touched && Fournisseurform.get('nom')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('nom')?.touched && Fournisseurform.get('nom')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('nom')?.touched && !Fournisseurform.get('nom')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('nom')?.touched && !Fournisseurform.get('nom')?.valid">
+        <div *ngIf="Fournisseurform.get('nom')?.errors?.['required']">
+          Veuillez entrer votre nom
+        </div>
+        <div *ngIf="Fournisseurform.get('nom')?.errors?.['minlength']">
+          Minimum 2 caractères
+        </div>
+      </div>
+    </div>
+
+    <!-- Prénom -->
+    <div class="mb-3">
+      <label for="prenom" class="form-label">Prénom</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-user text-muted"></i>
+        </span>
+        <input type="text"
+               id="prenom"
+               class="form-control"
+               formControlName="prenom"
+               required
+               minlength="2"
+               placeholder="Prénom"
+               [ngClass]="{'is-invalid': Fournisseurform.get('prenom')?.touched && !Fournisseurform.get('prenom')?.valid, 'is-valid': Fournisseurform.get('prenom')?.touched && Fournisseurform.get('prenom')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('prenom')?.touched && Fournisseurform.get('prenom')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('prenom')?.touched && !Fournisseurform.get('prenom')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('prenom')?.touched && !Fournisseurform.get('prenom')?.valid">
+        <div *ngIf="Fournisseurform.get('prenom')?.errors?.['required']">
+          Veuillez entrer votre prénom
+        </div>
+        <div *ngIf="Fournisseurform.get('prenom')?.errors?.['minlength']">
+          Minimum 2 caractères
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-envelope text-muted"></i>
+        </span>
+        <input type="email"
+               id="email"
+               class="form-control"
+               formControlName="email"
+               email
+               required
+               placeholder="Adresse email"
+               [ngClass]="{'is-invalid': Fournisseurform.get('email')?.touched && !Fournisseurform.get('email')?.valid, 'is-valid': Fournisseurform.get('email')?.touched && Fournisseurform.get('email')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('email')?.touched && Fournisseurform.get('email')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('email')?.touched && !Fournisseurform.get('email')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('email')?.touched && !Fournisseurform.get('email')?.valid">
+        <div *ngIf="Fournisseurform.get('email')?.errors?.['required']">
+          Veuillez entrer votre email
+        </div>
+        <div *ngIf="Fournisseurform.get('email')?.errors?.['email']">
+          E-Mail incorrect
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="montant" class="form-label">Montant</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-dollar-sign"></i>
+        </span>
+        <input type="number" id="montant" class="form-control" formControlName="montant">
+      </div>
+    </div>
+
+    <!-- Adresse -->
+    <div class="mb-3">
+      <label for="adresse" class="form-label">Adresse<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-map-marker-alt text-muted"></i>
+        </span>
+        <input type="text"
+               id="adresse"
+               class="form-control"
+               formControlName="adresse"
+               placeholder="Adresse"
+               [ngClass]="{'is-invalid': Fournisseurform.get('adresse')?.touched && !Fournisseurform.get('adresse')?.valid, 'is-valid': Fournisseurform.get('adresse')?.touched && Fournisseurform.get('adresse')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('adresse')?.touched && Fournisseurform.get('adresse')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('adresse')?.touched && !Fournisseurform.get('adresse')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('adresse')?.touched && !Fournisseurform.get('adresse')?.valid">
+        <div *ngIf="Fournisseurform.get('adresse')?.errors?.['required']">
+          Veuillez entrer votre adresse
+        </div>
+      </div>
+    </div>
+
+    <!-- Ville -->
+    <div class="mb-3">
+      <label for="ville" class="form-label">Ville<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-city text-muted"></i>
+        </span>
+        <input type="text"
+               id="ville"
+               class="form-control"
+               formControlName="ville"
+               placeholder="Ville"
+               [ngClass]="{'is-invalid': Fournisseurform.get('ville')?.touched && !Fournisseurform.get('ville')?.valid, 'is-valid': Fournisseurform.get('ville')?.touched && Fournisseurform.get('ville')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('ville')?.touched && Fournisseurform.get('ville')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('ville')?.touched && !Fournisseurform.get('ville')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('ville')?.touched && !Fournisseurform.get('ville')?.valid">
+        <div *ngIf="Fournisseurform.get('ville')?.errors?.['required']">
+          Veuillez entrer votre ville
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="mb-3">
+      <label for="contact" class="form-label">Contact<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-phone text-muted"></i>
+        </span>
+        <input type="tel"
+               id="contact"
+               class="form-control"
+               formControlName="contact"
+               placeholder="Contact"
+               [ngClass]="{'is-invalid': Fournisseurform.get('contact')?.touched && !Fournisseurform.get('contact')?.valid, 'is-valid': Fournisseurform.get('contact')?.touched && Fournisseurform.get('contact')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('contact')?.touched && Fournisseurform.get('contact')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('contact')?.touched && !Fournisseurform.get('contact')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('contact')?.touched && !Fournisseurform.get('contact')?.valid">
+        <div *ngIf="Fournisseurform.get('contact')?.errors?.['required']">
+          Veuillez entrer un autre contact joignable
+        </div>
+        <div *ngIf="Fournisseurform.get('contact')?.errors?.['pattern']">
+          Format de contact invalide
+        </div>
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3">
+      <label for="tel" class="form-label">Téléphone<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-mobile-alt text-muted"></i>
+        </span>
+        <input type="tel"
+               id="tel"
+               class="form-control"
+               formControlName="tel"
+               placeholder="Numéro de téléphone"
+               required
+               [ngClass]="{'is-invalid': Fournisseurform.get('tel')?.touched && !Fournisseurform.get('tel')?.valid, 'is-valid': Fournisseurform.get('tel')?.touched && Fournisseurform.get('tel')?.valid}">
+        <span class="input-group-text" *ngIf="Fournisseurform.get('tel')?.touched && Fournisseurform.get('tel')?.valid">
+          <i class="fas fa-check text-success"></i>
+        </span>
+        <span class="input-group-text" *ngIf="Fournisseurform.get('tel')?.touched && !Fournisseurform.get('tel')?.valid">
+          <i class="fas fa-times text-danger"></i>
+        </span>
+      </div>
+      <div class="invalid-feedback" *ngIf="Fournisseurform.get('tel')?.touched && !Fournisseurform.get('tel')?.valid">
+        <div *ngIf="Fournisseurform.get('tel')?.errors?.['required']">
+          Veuillez entrer votre numéro de téléphone
+        </div>
+        <div *ngIf="Fournisseurform.get('tel')?.errors?.['pattern']">
+          Format de téléphone invalide
+        </div>
+      </div>
+    </div>
+
+    <!-- Statut -->
+    <div class="mb-4">
+      <label for="status" class="form-label">Statut</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-toggle-on text-muted"></i>
+        </span>
+        <select id="status" class="form-select" formControlName="status">
+          <option value="actif">Actif</option>
+          <option value="inactif">Inactif</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Produit -->
+    <div class="mb-3">
+      <label class="form-label">Produit<span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-bookmark"></i></span>
+        <select class="form-select" formControlName="produitId">
+          <option value="null" disabled>Sélectionnez un produit</option>
+          @for(produit of listeProduits; track produit.id) {
+            <option [value]="produit.id">
+              {{ produit.nom }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="cancel()">
+    <i class="fas fa-times me-1"></i>
+    Annuler
+  </button>
+  <button type="submit" class="btn" [ngClass]="isEditMode ? 'btn-warning' : 'btn-success'"
+          [disabled]="Fournisseurform.invalid" (click)="onSubmit()">
+    <i class="fas me-1" [ngClass]="isEditMode ? 'fa-edit' : 'fa-plus'"></i>
+    {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+  </button>
+</div>

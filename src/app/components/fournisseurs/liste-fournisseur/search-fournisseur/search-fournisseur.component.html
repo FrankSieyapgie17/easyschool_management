@@ -1,0 +1,104 @@
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">{{ 'searchfournisseur' }}</h5>
+        </div>
+
+        <div class="float-end">
+          <button class="btn btn-sm button-color" (click)="refresh()">
+            <span class="bi bi-search"></span>
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <form [formGroup]="searchForm">
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="name">
+                      {{ 'nom' }}
+                    </label>
+                    <input type="text" class="form-control p-1" placeholder="{{'nom' }}"
+                           formControlName="nom" id="name">
+                  </div>
+                </div>
+
+                  <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                      <label class="control-label field-font" for="email">
+                        {{ 'email' }}
+                      </label>
+                      <input type="text" class="form-control p-1" placeholder="{{'adresse mail' }}"
+                             formControlName="email" id="email">
+                    </div>
+                  </div>
+
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="produit">
+                      {{ 'produit' }}
+                    </label>
+                    <select class="form-select" formControlName="produit" id="produit">
+                      <option [value]="null" disabled>Selectionez le produit de recherche</option>
+                      @for (produit of produits; track $index) {
+                        <option [value]="produit.id">{{ produit.nom }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+
+               <!-- <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="ville">
+                      {{ 'ville' }}
+                    </label>
+                    <select class="form-select" formControlName="villeId" id="ville">
+                      @for (ville of villes; track $index) {
+                        <option [value]="ville.id">{{ ville.nom }}</option>
+                      }
+                    </select>
+                  </div>
+                  -->
+              </div>
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="tel">
+                      {{ 'télephone' }}
+                    </label>
+                    <input type="text" class="form-control p-1" placeholder="{{'numéro de téléphone' }}"
+                           formControlName="tel" id="tel">
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="limite">
+                      <i class="fas fa-list-ol me-1"></i> resultat max
+                    </label>
+                    <select class="form-select p-2" formControlName="limite" id="limite">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                      <option value="tous">Tous</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

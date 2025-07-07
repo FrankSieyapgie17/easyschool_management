@@ -1,0 +1,70 @@
+<app-pagetitle
+  [pagetitle]="'Profil'"
+  [first]="'Utilisateur'"
+  [second]="'Profil'"
+  [isActifFirst]="true"
+  [isActifSecond]="true"
+></app-pagetitle>
+
+<div class="bg-light py-5">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4 text-center mb-4">
+        <div class="card pt-3 pb-3">
+        <img src="https://randomuser.me/api/portraits/women/10.jpg" alt="Profile Photo" class="rounded-circle  mx-auto d-block mb-3" width="150" height="150" />
+
+        <h4 class="mb-1">{{ user.login }}</h4>
+        <p class="text-muted">Employe à 2FMOTO</p>
+
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter mx-2"></i></a>
+          <a href="#"><i class="fab fa-facebook mx-2"></i></a>
+          <a href="#"><i class="fab fa-instagram mx-2"></i></a>
+          <a href="#"><i class="fab fa-linkedin mx-2"></i></a>
+        </div>
+        </div>
+      </div>
+
+      <div class="col-md-8 card">
+        <ul class="nav nav-tabs mb-4">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Overview</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Edit Profile</a>
+          </li>
+        </ul>
+
+        <h5 class="mb-4">Profile Details</h5>
+
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Full Name</div>
+          <div class="col-sm-8">{{ user.nom }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Login</div>
+          <div class="col-sm-8">{{ user.login }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Téléphone</div>
+          <div class="col-sm-8">{{ user.tel }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Email</div>
+          <div class="col-sm-8">{{ user.email }}</div>
+        </div>
+
+        @if(user.roles && user.roles.length) {
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Rôle(s)</div>
+          <div class="col-sm-8">{{ getUserRolesLabels() }}</div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

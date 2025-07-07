@@ -1,0 +1,55 @@
+<!-- search-categorie.component.html -->
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">Recherche Catégorie</h5>
+        </div>
+
+        <div class="float-end">
+          <button class="btn btn-sm button-color" (click)="refresh()">
+            <span class="bi bi-search"></span>
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <form [formGroup]="searchForm">
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="name">
+                      Nom
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-1"
+                      placeholder="Nom"
+                      formControlName="nomCat"
+                      id="name">
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="agent">
+                      Agent
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-1"
+                      placeholder="Agent"
+                      formControlName="agent"
+                      id="agent">
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

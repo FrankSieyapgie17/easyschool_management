@@ -1,0 +1,120 @@
+<form role="form" [formGroup]="categoryForm" novalidate (ngSubmit)="onSubmit()">
+  <div class="modal-content" data-backdrop="false">
+
+    <!-- Header avec ou sans erreurs -->
+    @if(!errorMsg.length) {
+      <div class="modal-header p-3">
+        @if(!isEditMode) {
+          <h5 class="modal-title font-weight-bold">{{'Ajouter catégorie' | translate}}</h5>
+        } @else {
+          <h5 class="modal-title font-weight-bold">{{'Editer catégorie' | translate}}</h5>
+        }
+        <button type="button" class="btn-close me-1 p-1" aria-label="Close" (click)="cancel()"></button>
+      </div>
+    }
+
+    <!-- Header avec erreurs -->
+    @if(errorMsg.length) {
+      <div class="modal-header p-1">
+        <div class="p-3 alert alert-danger col-md-12">
+          <button type="button" class="btn-close me-1 p-1 float-end" aria-label="Close" (click)="cancel()"></button>
+          @for(error of errorMsg; track $index) {
+            <span class="d-block">{{error}}</span>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Corps du modal -->
+    <div class="modal-body p-3">
+      <div class="row">
+
+        <!-- Champ nom de catégorie -->
+        <div class="col-md-12 mb-3">
+          <div class="form-group">
+            <label class="control-label field-font pb-1" for="CategoryName">
+              {{'name' | translate}}
+              <span class="text-danger fw-bold pt-0 fs-5">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control field-font-header p-2"
+              name="nom"
+              id="CategoryName"
+              placeholder="{{'nom de la catégorie' | translate}}"
+              formControlName="nom"
+              [class.is-invalid]="f['nom'].invalid && (f['nom'].dirty || f['nom'].touched)"
+            />
+
+            <!-- Messages d'erreur pour le nom -->
+            @if(f['nom'].invalid && (f['nom'].dirty || f['nom'].touched)) {
+              <div class="invalid-feedback">
+                @if(f['nom'].errors?.['required']) {
+                  <small>Le nom de la catégorie est requis</small>
+                }
+                @if(f['nom'].errors?.['minlength']) {
+                  <small>Le nom doit contenir au moins 3 caractères</small>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Champ description -->
+        <div class="col-md-12 mb-3">
+          <div class="form-group">
+            <label class="control-label field-font pb-1" for="CategoryDescription">
+              {{'Description' | translate}}
+            </label>
+            <textarea
+              class="form-control"
+              placeholder="{{'description de la catégorie' | translate}}"
+              name="description"
+              id="CategoryDescription"
+              style="height: 100px;"
+              formControlName="description"
+              [class.is-invalid]="f['description'].invalid && (f['description'].dirty || f['description'].touched)"
+            ></textarea>
+
+            <!-- Messages d'erreur pour la description -->
+            @if(f['description'].invalid && (f['description'].dirty || f['description'].touched)) {
+              <div class="invalid-feedback">
+                @if(f['description'].errors?.['maxlength']) {
+                  <small>La description ne peut pas dépasser 200 caractères</small>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer avec boutons -->
+    <div class="modal-footer p-3">
+      <button
+        type="button"
+        class="btn btn-sm btn-secondary"
+        (click)="cancel()"
+      >
+        <i class="bi bi-x-circle"></i>&nbsp;
+        <span>{{'Annuler' | translate}}</span>
+      </button>
+
+      <button
+        type="submit"
+        [disabled]="!categoryForm.valid"
+        class="btn btn-sm btn-primary ms-2"
+        [class.btn-success]="!isEditMode"
+        [class.btn-warning]="isEditMode"
+      >
+        <i class="bi bi-save"></i>&nbsp;
+        @if(!isEditMode) {
+          <span>{{'Enregistrer' | translate}}</span>
+        } @else {
+          <span>{{'Editer' | translate}}</span>
+        }
+      </button>
+    </div>
+
+  </div>
+</form>

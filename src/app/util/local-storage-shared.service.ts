@@ -2,36 +2,15 @@ import {Inject, Injectable, PLATFORM_ID} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {LocalStorageEnum} from './enum/LocalStorage.enum';
 import {LanguageEnum} from './enum/Language.enum';
+import {LocalStorageService, SessionStorageService} from "ngx-webstorage";
 
 @Injectable({providedIn: 'root'})
 export class LocalStorageSharedService {
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(@Inject(PLATFORM_ID) private platformId: Object,
+              private $localStorage: LocalStorageService,
+              private $sessionsStorage: SessionStorageService ) {
   }
-
-  getIdEtablissement(): number {
-    if (isPlatformBrowser(this.platformId)) {
-      const id = localStorage.getItem(LocalStorageEnum.ID_ETABLISSEMENT);
-      return id ? Number(id) : 0;
-    }
-    return 0;
-  }
-
-  getInfoEtablissement(): any {
-    if (isPlatformBrowser(this.platformId)) {
-      const info = localStorage.getItem(LocalStorageEnum.JSON_INFO_ETABLISSEMENT);
-      return info ? JSON.parse(info) : {};
-    }
-    return {};
-  }
-
- getEtablissement(): any {
-   if (isPlatformBrowser(this.platformId)) {
-     const info = localStorage.getItem(LocalStorageEnum.JSON_ETABLISSEMENT);
-     return info ? JSON.parse(info) : {};
-   }
-   return {};
- }
 
   getLanguage(): LanguageEnum {
     if (isPlatformBrowser(this.platformId)) {
@@ -39,6 +18,14 @@ export class LocalStorageSharedService {
       return lang as LanguageEnum || LanguageEnum.FR;
     }
     return LanguageEnum.FR;
+  }
+
+  getToken(): string {
+    if (this.$sessionsStorage.retrieve("access_token_care_cameroon")) {
+      return this.$sessionsStorage.retrieve("access_token_care_cameroon");
+    } else {
+      return this.$localStorage.retrieve("access_token_care_cameroon");
+    }
   }
 
 
@@ -53,5 +40,9 @@ export class LocalStorageSharedService {
       return localStorage.getItem(key);
     }
     return null;
+  }
+
+  getService(): string {
+    return this.$localStorage.retrieve('utilisateur_types_service')
   }
 }

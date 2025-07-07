@@ -1,10 +1,10 @@
 <nav class="navbar navbar-expand-lg topbar px-3 vw-100">
 
   <a class="navbar-brand text-white" href="#">
-    <i class="fa fa-university"></i> EasySchool Finance
+    <i class="fa-solid fa-motorcycle"></i> 2FMOTO
   </a>
 
-  <button class="btn btn-outline-light  ms-3" (click)="toggleSidebar()">
+  <button class="btn btn-outline-light  ms-5" (click)="toggleSidebar()">
     <i class="fa fa-bars"></i>
   </button>
 
@@ -13,13 +13,34 @@
       <li class="nav-item px-3 ">
         <span class="text-white mb-0 row" style="font-size: 0.85em"><b>{{ username }}</b></span>
         <span class="m-0 p-0 row" style="margin-left: 7%; font-size: smaller;">
-        ( {{ 'Dernière_connexion'  | translate }} : {{ user?.derniereDateConnexion | dateTimeTransformPipe }} )
+        ( {{ 'Dernière_connexion'  | translate }} : {{ user?.email | dateTimeTransformPipe }} )
       </span>
       </li>
     </ul>
   </div>
 
+  <!--<div class="search-container d-flex justify-content-center">
+    <div class="search-wrapper">
+      <input
+        type="text"
+        placeholder="Search..."
+        class="search-input"
+        (keyup.enter)="performSearch()"
+        [(ngModel)]="searchQuery"
+      >
+      <button class="search-button" (click)="performSearch()">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </div>
+  -->
+
   <div class="ms-auto d-flex flex-row">
+
+    <button class="signup-btn"  (click)="openAddModal()">
+      <i class="fas fa-user-plus"></i> Créer un compte
+    </button>
+
       <button ngbDropdown class="me-2 btn">
           <a ngbDropdownToggle id="dropdownMenuLangue" style="cursor: pointer; color: white" class="dropdown-item d-flex align-items-center">
             <i class="fa fa-language me-2"></i>
@@ -36,7 +57,7 @@
 
     <div class="d-inline-block me-2" ngbDropdown placement="left">
       <button class="btn text-white" ngbDropdownToggle>
-        <i class="fa fa-user"></i> Admin
+        <i class="fa fa-user"></i> {{user.nom}}
       </button>
       <ul ngbDropdownMenu role="menu" aria-labelledby="dropdownMenuButton" class="dropdown-menu dropdown-menu-end">
 
@@ -55,6 +76,19 @@
             <span>{{ 'logout' | translate }}</span>
           </a>
         </li>
+
+        <a class="dropdown-item" href="#">
+          <i class="fa fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+          Profile
+        </a>
+        <a class="dropdown-item" href="#">
+          <i class="fa fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+          Settings
+        </a>
+        <a class="dropdown-item" href="#">
+          <i class="fa fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+          Activity Log
+        </a>
 
       </ul>
     </div>

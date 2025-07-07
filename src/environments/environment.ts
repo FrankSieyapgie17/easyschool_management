@@ -6,6 +6,6 @@
 export const environment = {
   production: false,
   configs: {
-    backend: 'http://localhost:8080'
+    backend: 'http://localhost:8090'
   }
 };

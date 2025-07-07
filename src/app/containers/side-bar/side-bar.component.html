@@ -1,23 +1,90 @@
+<aside class="sidebar">
+  <div class="sidebar-content">
 
-<div class="sidebar pt-3 ps-6 pb-3">
-    <h5 class="text-white side-bar-menu-title ms-3">Menu</h5>
-    <ul class="nav flex-column">
-      <li class="nav-item">
-        <a class="nav-link text-white" [routerLink]="'/dashboard'"><i class="fa fa-dashboard"></i> Tableau de bord</a>
-      </li>
+    <!-- Main Navigation -->
+    <nav class="menu-section">
+      <ul class="menu-list">
+        @for(item of menuItems(); track item.id) {
+          <li class="menu-item">
 
-      <li class="nav-item">
-        <a class="nav-link text-white" [routerLink]="'/caisse'"><i class="fa fa-briefcase"></i> Caisse</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-white" href="#"><i class="fa fa-credit-card"></i> Paiements</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-white" href="#"><i class="fa fa-line-chart"></i> Statistiques</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-white" href="#"><i class="fa fa-cogs"></i> Paramètres</a>
-      </li>
-    </ul>
+            <!-- Simple menu item -->
+            @if(!item.children) {
+              <a [routerLink]="item.route"
+                 class="menu-link"
+                 routerLinkActive="active">
+                <i [class]="item.icon" class="menu-icon"></i>
+                <span class="menu-label">{{ item.label }}</span>
+              </a>
+            }
+
+            <!-- Menu item with children -->
+            @if(item.children) {
+              <div class="menu-group">
+                <button type="button"
+                        class="menu-link menu-toggle"
+                        (click)="toggleMenu(item.id)"
+                        [class.open]="isMenuOpen(item.id)">
+                  <i [class]="item.icon" class="menu-icon"></i>
+                  <span class="menu-label">{{ item.label }}</span>
+                  <i class="fas fa-chevron-down chevron"
+                     [class.rotated]="isMenuOpen(item.id)"></i>
+                </button>
+
+                @if(isMenuOpen(item.id)) {
+                  <ul class="submenu">
+                    @for(child of item.children; track child.id) {
+                      <li class="submenu-item">
+                        <a [routerLink]="child.route"
+                           class="submenu-link"
+                           routerLinkActive="active">
+                          <i [class]="child.icon" class="submenu-icon"></i>
+                          <span class="submenu-label">{{ child.label }}</span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Pages Section -->
+    <div class="menu-section">
+      <h3 class="section-title">PAGES</h3>
+      <ul class="menu-list">
+        @for(item of pagesItems(); track item.id) {
+          <li class="menu-item">
+            <a [routerLink]="item.route"
+               class="menu-link"
+               routerLinkActive="active">
+              <i [class]="item.icon" class="menu-icon"></i>
+              <span class="menu-label">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Authentication Section -->
+    <div class="menu-section">
+      <ul class="menu-list">
+        @for(item of authItems(); track item.id) {
+          <li class="menu-item">
+            <a [routerLink]="item.route"
+               class="menu-link"
+               routerLinkActive="active"
+               [class.logout-link]="item.id === 'logout'">
+              <i [class]="item.icon" class="menu-icon"></i>
+              <span class="menu-label">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
   </div>
+</aside>
 

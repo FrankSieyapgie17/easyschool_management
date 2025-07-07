@@ -1,21 +1,19 @@
 import {Component, OnInit} from '@angular/core';
 import {EventManager} from "../../service/event-manager.service";
-import {UtilisateurListDto} from "../../../gs-api/src/models/utilisateur-list-dto";
-import {EtablissementDTO, LoginDTO} from '../../../gs-api/src/models';
 import {LanguageEnum} from '../../util/enum/Language.enum';
-import {Router} from "@angular/router";
 import {AuthServerProvider} from "../../core/auth/auth-jwt.service";
-import {EtablissementService} from '../../service/etablissement.service';
 import {NgbDropdown, NgbDropdownItem, NgbDropdownMenu, NgbDropdownToggle, NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {LocalStorageSharedService} from "../../util/local-storage-shared.service";
 import {UtilisateurService} from '../../service/utilisateur-service';
 import {UpdatePasswordComponent} from "../../components/updatePassword/updatePassword.component";
 import {DateTimeTransforme} from "../../pipe/date-time-transforme";
-import {AccountService} from "../../core/auth/account.service";
 import {ToastrService} from "ngx-toastr";
 import {LanguageService} from "../../util/language.service";
 import {ConfirmationModalComponent} from "../../components/confirmation-modal/confirmation-modal.component";
+import {UtilisateurDto} from "../../../gs-api/src/models/utilisateur-dto";
+import {FormsModule} from "@angular/forms";
+import {InscriptionComponent} from "../../components/auhtenticationPage/inscription/inscription.component";
 
 @Component({
   selector: 'app-top-bar',
@@ -26,23 +24,22 @@ import {ConfirmationModalComponent} from "../../components/confirmation-modal/co
     NgbDropdownMenu,
     TranslatePipe,
     DateTimeTransforme,
-    NgbDropdownItem
+    NgbDropdownItem,
+    FormsModule
   ],
   templateUrl: './top-bar.component.html',
   styleUrl: './top-bar.component.scss'
 })
 export class TopBarComponent implements OnInit {
 
+  user: UtilisateurDto;
 
   constructor(
-    private router: Router,
     private authService: AuthServerProvider,
-    private etablissementService: EtablissementService,
     private modalService: NgbModal,
     private eventManager: EventManager,
     private translateService: TranslateService,
     private utilisateurService: UtilisateurService,
-    private accountService: AccountService,
     private toastr: ToastrService,
     private modal: NgbModal,
     private languageService: LanguageService,
@@ -54,38 +51,41 @@ export class TopBarComponent implements OnInit {
     this.eventManager.toggleSidebar();
   }
 
-  etablissementDTO: EtablissementDTO = {};
   username: string;
-  etablissement: any;
-  idEtablissement: number;
   language: LanguageEnum = LanguageEnum.FR;
-  login: LoginDTO;
-  user: UtilisateurListDto;
-
 
   ngOnInit(): void {
     this.loadLocalstorageValues();
     this.getCurrentUser();
-    this.getEtablissementById();
-    this.getAccountInfo();
+    //this.getAccountInfo();
   }
 
+  openAddModal(): void {
+    const modalRef = this.modal.open(InscriptionComponent, {
+      size: 'lg',
+      backdrop: 'static',
+      animation: true
+    });
+
+    modalRef.closed.subscribe((result) => {
+      if (result === 'success-client') {
+        console.log('Inscription réussie !');
+        // Ici vous pouvez recharger la liste des utilisateurs, afficher un message de succès, etc.
+      }
+    });
+
+    modalRef.dismissed.subscribe(() => {
+      console.log('Modal fermé sans sauvegarde');
+    });
+  }
+
+
   loadLocalstorageValues() {
-    this.idEtablissement = this.localStorageService.getIdEtablissement();
     this.language = this.localStorageService.getLanguage();
-    this.etablissement = this.localStorageService.getEtablissement();
     this.translateService.use(this.language);
   }
 
-  getEtablissementById(): void {
-    this.etablissementService.getOneEtablissements(this.idEtablissement).subscribe(
-      (res: EtablissementDTO) => {
-        this.etablissementDTO = res;
-      },
-    );
-  }
-
-  getAccountInfo(): void {
+  /*getAccountInfo(): void {
     this.accountService.fetch().subscribe(
       (res) => {
         this.username = res.username;
@@ -95,6 +95,8 @@ export class TopBarComponent implements OnInit {
       }
     );
   }
+
+   */
 
   logout() {
     const confirmationMessage = this.language === 'en'
@@ -117,9 +119,7 @@ export class TopBarComponent implements OnInit {
       this.modalService.open(UpdatePasswordComponent, {backdrop: 'static', size: 'md'});
     }
 
-    getCurrentUser()
-  :
-    void {
+    getCurrentUser(): void {
       this.utilisateurService.getCurrentUser().subscribe(
         (res) => {
           this.user = res;

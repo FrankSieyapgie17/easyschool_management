@@ -1,0 +1,94 @@
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">{{ 'searchVente' }}</h5>
+        </div>
+
+        <div class="float-end">
+          <button class="btn btn-sm button-color" (click)="refresh()">
+            <span class="bi bi-search"></span>
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <form [formGroup]="searchForm">
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="date">
+                      {{ 'date' }}
+                    </label>
+                    <input type="date" class="form-control p-1" placeholder="{{'date vente' }}"
+                           formControlName="dateVente" id="date">
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label for="status">{{ 'status' | translate }}</label>
+                  <select id="status" class="form-control" formControlName="status" required>
+                    <option [value]="">{{ 'VENDU' | translate }}</option>
+                    <option [value]="">{{ 'EN_COURS' | translate }}</option>
+                    <option [value]="">{{ 'ANNULER' | translate }}</option>
+                    <option [value]="''">{{ 'tous' | translate }}</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="client">
+                      {{ 'client' }}
+                    </label>
+                    <select class="form-select" formControlName="clientNom" id="client">
+                      <option [ngValue]="null" disabled selected>selectionner un client</option>
+                      @for (client of clients; track client.id) {
+                        <option [value]="client.id">{{ client.nom }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+              </div>
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <div class="form-group">
+                      <label class="control-label field-font" for="produit">
+                        {{ 'Produit' }}
+                      </label>
+                      <select class="form-select" formControlName="produitNom" id="produit">
+                        <option [ngValue]="null" disabled selected>Selectionner un produit</option>
+                        @for (produit of produits; track produit.id) {
+                          <option [value]="produit.id">{{ produit.nom }}</option>
+                        }
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3 mb-3">
+                    <div class="form-group">
+                      <label class="control-label field-font" for="limite">
+                        <i class="fas fa-list-ol me-1"></i> resultat max
+                      </label>
+                      <select class="form-select p-2" formControlName="limite" id="limite">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="tous">Tous</option>
+                      </select>
+                    </div>
+                  </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,262 @@
+<!-- Template pour NgBootstrap - PAS de div.modal wrapper -->
+<div class="modal-header">
+  <h5 class="modal-title" id="clientModalLabel">
+    {{ isEditMode ? 'Modifier le client' : 'Ajouter un client' }}
+  </h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+    <!-- Nom -->
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom<span style="color: red">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-user"></i>
+        </span>
+        <input
+          type="text"
+          id="nom"
+          class="form-control"
+          formControlName="nom"
+          required
+          minlength="2"
+          placeholder="Nom"
+          [ngClass]="{'is-invalid': clientForm.get('nom')?.touched && !clientForm.get('nom')?.valid,
+                     'is-valid': clientForm.get('nom')?.touched && clientForm.get('nom')?.valid}">
+        @if(clientForm.get('nom')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('nom')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      @if(clientForm.get('nom')?.touched && !clientForm.get('nom')?.valid) {
+        <div class="invalid-feedback d-block">
+          @if(clientForm.get('nom')?.errors?.['required']) {
+            <span>Veuillez entrer votre nom</span>
+          }
+          @if(clientForm.get('nom')?.errors?.['minlength']) {
+            <span>Minimum 2 caractères</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Prénom -->
+    <div class="mb-3">
+      <label for="prenom" class="form-label">Prénom<span style="color: red">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-user"></i>
+        </span>
+        <input
+          type="text"
+          id="prenom"
+          class="form-control"
+          formControlName="prenom"
+          required
+          minlength="2"
+          placeholder="Prénom"
+          [ngClass]="{'is-invalid': clientForm.get('prenom')?.touched && !clientForm.get('prenom')?.valid,
+                     'is-valid': clientForm.get('prenom')?.touched && clientForm.get('prenom')?.valid}">
+        @if(clientForm.get('prenom')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('prenom')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      @if(clientForm.get('prenom')?.touched && !clientForm.get('prenom')?.valid) {
+        <div class="invalid-feedback d-block">
+          @if(clientForm.get('prenom')?.errors?.['required']) {
+            <span>Veuillez entrer votre prénom</span>
+          }
+          @if(clientForm.get('prenom')?.errors?.['minlength']) {
+            <span>Minimum 2 caractères</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-envelope"></i>
+        </span>
+        <input
+          type="email"
+          id="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="Adresse email"
+          [ngClass]="{'is-invalid': clientForm.get('email')?.touched && !clientForm.get('email')?.valid,
+                     'is-valid': clientForm.get('email')?.touched && clientForm.get('email')?.valid}">
+        @if(clientForm.get('email')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('email')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      @if(clientForm.get('email')?.touched && !clientForm.get('email')?.valid) {
+        <div class="invalid-feedback d-block">
+          @if(clientForm.get('email')?.errors?.['email']) {
+            <span>Format d'email invalide</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Adresse -->
+    <div class="mb-3">
+      <label for="adresse" class="form-label">Adresse</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-home"></i>
+        </span>
+        <input
+          type="text"
+          id="adresse"
+          class="form-control"
+          formControlName="adresse"
+          placeholder="Adresse"
+          [ngClass]="{'is-invalid': clientForm.get('adresse')?.touched && !clientForm.get('adresse')?.valid,
+                     'is-valid': clientForm.get('adresse')?.touched && clientForm.get('adresse')?.valid}">
+        @if(clientForm.get('adresse')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('adresse')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Ville -->
+    <div class="mb-3">
+      <label for="ville" class="form-label">Ville</label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-city"></i>
+        </span>
+        <input
+          type="text"
+          id="ville"
+          class="form-control"
+          formControlName="ville"
+          placeholder="Ville"
+          [ngClass]="{'is-invalid': clientForm.get('ville')?.touched && !clientForm.get('ville')?.valid,
+                     'is-valid': clientForm.get('ville')?.touched && clientForm.get('ville')?.valid}">
+        @if(clientForm.get('ville')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('ville')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3">
+      <label for="tel" class="form-label">Téléphone<span style="color: red">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-phone"></i>
+        </span>
+        <input
+          type="tel"
+          id="tel"
+          class="form-control"
+          formControlName="tel"
+          placeholder="Numéro de téléphone"
+          [ngClass]="{'is-invalid': clientForm.get('tel')?.touched && !clientForm.get('tel')?.valid,
+                     'is-valid': clientForm.get('tel')?.touched && clientForm.get('tel')?.valid}">
+        @if(clientForm.get('tel')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('tel')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      @if(clientForm.get('tel')?.touched && !clientForm.get('tel')?.valid) {
+        <div class="invalid-feedback d-block">
+          @if(clientForm.get('tel')?.errors?.['required']) {
+            <span>Veuillez entrer un numéro de téléphone</span>
+          }
+          @if(clientForm.get('tel')?.errors?.['pattern']) {
+            <span>Format de téléphone invalide</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Contact -->
+    <div class="mb-4">
+      <label for="contact" class="form-label">Contact<span style="color: red">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="fas fa-phone-alt"></i>
+        </span>
+        <input
+          type="tel"
+          id="contact"
+          class="form-control"
+          formControlName="contact"
+          placeholder="Autre contact joignable"
+          [ngClass]="{'is-invalid': clientForm.get('contact')?.touched && !clientForm.get('contact')?.valid,
+                     'is-valid': clientForm.get('contact')?.touched && clientForm.get('contact')?.valid}">
+        @if(clientForm.get('contact')?.touched) {
+          <span class="input-group-text">
+            @if(clientForm.get('contact')?.valid) {
+              <i class="fas fa-check text-success"></i>
+            } @else {
+              <i class="fas fa-times text-danger"></i>
+            }
+          </span>
+        }
+      </div>
+      @if(clientForm.get('contact')?.touched && !clientForm.get('contact')?.valid) {
+        <div class="invalid-feedback d-block">
+          @if(clientForm.get('contact')?.errors?.['required']) {
+            <span>Veuillez entrer un autre contact joignable</span>
+          }
+        </div>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-sm btn-secondary" (click)="cancel()"><i class="bi bi-x-circle"></i>&nbsp; Annuler</button>
+  <button type="submit" class="btn btn-sm btn-primary ms-2" (click)="onSubmit()" [disabled]="clientForm.invalid" [class.btn-success]="!isEditMode"
+          [class.btn-warning]="isEditMode">
+    <i class="bi bi-save"></i>&nbsp;
+    @if(!isEditMode) {
+      <span>{{'Enregistrer' | translate}}</span>
+    } @else {
+      <span>{{'Editer' | translate}}</span>
+    }
+   <!-- {{ isEditMode ? 'Modifier' : 'Ajouter' }} -->
+  </button>
+</div>

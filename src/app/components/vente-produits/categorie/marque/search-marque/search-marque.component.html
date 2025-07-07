@@ -1,0 +1,186 @@
+<!-- search-marque.component.html -->
+<div class="content mb-2">
+  <div class="container-fluid pe-0 ps-0">
+    <div class="card shadow card-solid">
+
+      <!-- En-tête de la carte de recherche -->
+      <div class="card-header card-header-padding">
+        <div class="float-start p-0">
+          <h5 class="font-weight-bold mt-1 ms-2">
+            {{ 'Recherche Marque' | translate }}
+          </h5>
+        </div>
+
+        <!-- Boutons d'action dans l'en-tête -->
+        <div class="float-end">
+          <!-- Bouton de recherche principal -->
+          <button class="btn btn-sm button-color me-2"
+                  (click)="refresh()"
+                  title="Lancer la recherche">
+            <span class="bi bi-search"></span>
+            <span class="ms-1 d-none d-md-inline">Rechercher</span>
+          </button>
+
+          <!-- Bouton de réinitialisation -->
+          <button class="btn btn-sm btn-outline-secondary"
+                  (click)="resetSearch()"
+                  title="Réinitialiser les critères de recherche">
+            <span class="bi bi-arrow-clockwise"></span>
+            <span class="ms-1 d-none d-md-inline">Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corps de la carte avec les champs de recherche -->
+      <div class="card-body">
+
+        <!-- Message d'erreur -->
+        @if (errorMessage) {
+          <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+          </div>
+        }
+
+        <div class="row">
+          <div class="col-md-12">
+
+            <!-- Formulaire de recherche -->
+            <form [formGroup]="searchForm">
+
+              <div class="row">
+
+                <!-- Champ de recherche par nom de marque -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="nomMarque">
+                      <i class="bi bi-tag me-1"></i>
+                      {{ 'Nom de la marque' | translate }}
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control p-2"
+                      placeholder="{{ 'Saisir le nom de la marque' | translate }}"
+                      formControlName="nomMarque"
+                      id="nomMarque"
+                      (input)="onNomMarqueChange()"
+                      autocomplete="off">
+
+                    <!-- Indicateur visuel si le champ contient du texte -->
+                    @if (searchForm.get('nomMarque')?.value) {
+                      <small class="text-muted">
+                        <i class="bi bi-check-circle text-success"></i>
+                        Critère de recherche actif
+                      </small>
+                    }
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="classement">
+                      <i class="fas fa-sort"></i>
+                      {{ 'Ordre' | translate }}
+                    </label>
+                    <select
+                      class="form-select p-2"
+                      formControlName="classement"
+                      id="classement">
+                      <option value="true">{{ 'Ordre croissant' | translate }}</option>
+                      <option value="false">{{ 'Ordre decroissant' | translate }}</option>
+                    </select>
+
+                    <!-- Indicateur du statut sélectionné -->
+                    @if (searchForm.get('actif')?.value !== null && searchForm.get('actif')?.value !== '') {
+                      <small class="text-muted">
+                        <i class="bi bi-filter text-primary"></i>
+                        Filtre appliqué par ordre
+                      </small>
+                    }
+                  </div>
+                </div>
+
+                <!-- Champ de filtrage par statut actif -->
+                <div class="col-md-4 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="statutActif">
+                      <i class="bi bi-toggle-on me-1"></i>
+                      {{ 'Statut' | translate }}
+                    </label>
+                    <select
+                      class="form-select p-2"
+                      formControlName="actif"
+                      id="statutActif">
+                      <option value="true">{{ 'Actif' | translate }}</option>
+                      <option value="false">{{ 'Inactif' | translate }}</option>
+                      <option value="">{{ 'Tous les statuts' | translate }}</option>
+                    </select>
+
+                    <!-- Indicateur du statut sélectionné -->
+                    @if (searchForm.get('actif')?.value !== null && searchForm.get('actif')?.value !== '') {
+                      <small class="text-muted">
+                        <i class="bi bi-filter text-primary"></i>
+                        Filtre appliqué
+                      </small>
+                    }
+                  </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                  <div class="form-group">
+                    <label class="control-label field-font" for="limite">
+                      <i class="fas fa-list-ol me-1"></i> resultat max
+                    </label>
+                    <select class="form-select p-2" formControlName="limite" id="limite">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                      <option value="tous">Tous</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Section d'informations et statistiques -->
+              <div class="row mt-3">
+                <div class="col-md-12">
+                  <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+
+                    <!-- Informations sur les critères actifs -->
+                    <div class="d-flex align-items-center">
+                      @if (hasSearchCriteria) {
+                        <span class="badge bg-primary me-2">
+                          <i class="bi bi-funnel me-1"></i>
+                          Recherche active
+                        </span>
+                      } @else {
+                        <span class="text-muted">
+                          <i class="bi bi-info-circle me-1"></i>
+                          Aucun critère de recherche
+                        </span>
+                      }
+                    </div>
+
+                    <!-- Statistiques des marques -->
+                    @if (totalMarques > 0) {
+                      <div class="text-end">
+                        <small class="text-muted">
+                          <i class="bi bi-database me-1"></i>
+                          {{ totalMarques }} marque(s) disponible(s)
+                        </small>
+                      </div>
+                    }
+
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

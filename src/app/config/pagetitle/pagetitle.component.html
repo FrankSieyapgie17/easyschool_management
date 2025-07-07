@@ -1,0 +1,14 @@
+<div class="pagetitle">
+  <h2 class="text-light-emphasis">{{pagetitle | translate}}</h2>
+  <nav>
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item text-muted fw-bold"><a [routerLink]="['/dashboard']">{{'Home' | translate}}</a></li>
+      @if (isActifFirst) {
+        <li class="breadcrumb-item text-muted fw-bold">{{first | translate}}</li>
+      }
+      @if (isActifSecond) {
+        <li class="breadcrumb-item active text-muted fw-bold">{{second | translate}}</li>
+      }
+    </ol>
+  </nav>
+</div><!-- End Page Title -->
