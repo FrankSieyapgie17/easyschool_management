@@ -15,6 +15,11 @@ export const fournissseurRoute : Routes = [
     loadComponent: () => import('./reception/reception.component').then(m => m.ReceptionComponent)
   },
   {
+    path: 'rapports',
+    loadComponent: () => import('./rapport-fournisseur/rapport-fournisseur.component').then(m=> m.RapportFournisseurComponent)
+  },
+
+  {
     path: 'fournisseur',
     loadComponent: () => import('./fournisseurs.component').then(m => m.FournisseursComponent)
   }

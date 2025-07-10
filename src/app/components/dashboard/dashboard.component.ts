@@ -1,24 +1,27 @@
-import {Component} from '@angular/core';
-import {NgApexchartsModule} from "ng-apexcharts";
+import {Component, OnInit} from '@angular/core';
 import {
   ApexAxisChartSeries,
-  ApexNonAxisChartSeries,
-  ApexResponsive,
   ApexChart,
-  ApexXAxis,
   ApexDataLabels,
-  ApexStroke,
-  ApexTitleSubtitle,
-  ApexTooltip,
   ApexFill,
   ApexLegend,
   ApexMarkers,
-  ApexPlotOptions
-} from 'ng-apexcharts';
+  ApexNonAxisChartSeries,
+  ApexPlotOptions,
+  ApexResponsive,
+  ApexStroke,
+  ApexTitleSubtitle,
+  ApexTooltip,
+  ApexXAxis,
+  NgApexchartsModule
+} from "ng-apexcharts";
 import {ClientDto} from "../../../gs-api/src/models/client-dto";
-import {Observable} from "rxjs";
 import {ProduitsDto} from "../../../gs-api/src/models/produits-dto";
 import {VenteDto} from "../../../gs-api/src/models/vente-dto";
+import {ClientService} from "../../../Services/client.service";
+import {ProduitService} from "../../../Services/produit.service";
+import {VenteService} from "../../../Services/vente.service";
+
 @Component({
   selector: 'app-dasboard',
   standalone: true,
@@ -28,7 +31,7 @@ import {VenteDto} from "../../../gs-api/src/models/vente-dto";
 })
 
 
-export class DashboardComponent {
+export class DashboardComponent implements OnInit{
   public chartOptions: Partial<ChartOptions>;
   public chartCirculaireOptions: Partial<ChartCirculaireOptions>;
 
@@ -36,8 +39,11 @@ export class DashboardComponent {
   produits$: ProduitsDto[] = [];
   vente$: VenteDto[] = [];
 
-  constructor() {
-
+  constructor(
+    private clientService: ClientService,
+    private ProduitService: ProduitService,
+    private venteService: VenteService
+  ) {
 
     this.chartOptions = {
       series: [
@@ -90,12 +96,12 @@ export class DashboardComponent {
     };
 
     this.chartCirculaireOptions = {
-      series: [250000, 700000, 100000,90000],
+      series: [this.vente$.length, this.clients$.length, this.produits$.length,this.produits$.length],
       chart: {
         type: 'donut',
         height: 350
       },
-      labels: ['Inscription', 'Scolarité', 'Apee','Autres'],
+      labels: ['Vente', 'Clients', 'Reception','Produits'],
       tooltip: {
         y: {
           formatter: (value: number, opts: any) => {
@@ -143,7 +149,30 @@ export class DashboardComponent {
       }
     };
   }
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.findAllClients();
+    this.findAllProduit();
+    this.findAllVentes();
+  }
+
+  findAllProduit(): void {
+    this.ProduitService.getAllProduits().subscribe({
+      next: (data) => this.produits$ = data
+    })
+  }
+
+  findAllClients(): void {
+    this.clientService.getAllClients().subscribe({
+      next: (data) => this.clients$ = data
+    })
+  }
+
+  findAllVentes(): void {
+    this.venteService.getAllVentes().subscribe({
+      next: (data) => this.vente$ = data
+    })
+  }
+
 }
 
 export type ChartOptions = {

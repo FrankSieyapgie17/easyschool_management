@@ -23,11 +23,9 @@
       <td>{{ article.prixUnitaire }}</td>
       <td>{{ article.marque?.nomMarque }}</td>
       <td>{{ article.quantite }}</td>
-      @if(article.actif) {
-      <td>Actif</td>
-      } @else {
-        <td>Inactif</td>
-      }
+      <td [ngClass]="{'text-success fw-bold': article.actif, 'text-danger fw-bold': !article.actif}">
+        {{ article.actif ? 'Actif' : 'Inactif' }}
+      </td>
       <td>{{ article.categorieDto?.nomCat }}</td>
       <td >
         <div class="dropdown">

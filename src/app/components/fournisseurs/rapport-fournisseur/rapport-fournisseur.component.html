@@ -1,0 +1,64 @@
+<div class="d-sm-flex  pages-title align-items-center justify-content-between mb-4">
+  <h1 class="h3 mb-0 text-gray-800">Rapports Fournisseurs</h1>
+  <a href="#" class="d-none d-sm-inline-block btn btn-sm shadow-sm text-white" style="background-color: #DB2B39"><i
+    class="fa fa-download fa-sm text-white-50" ></i> Generate Report</a>
+</div>
+
+<div class="container mt-4 animate-fade-in">
+  <!-- DASHBOARD -->
+  <div class="row mb-4 text-center">
+    <div class="col-md-6 mb-3">
+      <div class="card shadow border-left-primary">
+        <div class="card-body">
+          <h5 class="text-muted">Total Fournisseurs</h5>
+          <h3 class="fw-bold text-primary">{{ totalFournisseurs }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card shadow border-left-success">
+        <div class="card-body">
+          <h5 class="text-muted">Total Produits Reçus</h5>
+          <h3 class="fw-bold text-success">{{ totalProduitsRecus }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRE DE RECHERCHE -->
+  <div class="input-group mb-4">
+    <span class="input-group-text bg-primary text-white"><i class="fas fa-search"></i></span>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher un fournisseur..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()"
+    />
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="table-responsive mt-3" >
+    <table class="table table-striped card-table table-hover table table-mobile-md">
+      <thead class="table-light field-font-header">
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Ville</th>
+        <th>Total Produits</th>
+        <th>Dernière Réception</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let rapport of rapports">
+        <td class="fw-semibold">{{ rapport.nom }}</td>
+        <td>{{ rapport.email }}</td>
+        <td>{{ rapport.ville }}</td>
+        <td class="text-success fw-bold">{{ rapport.totalProduitsRecus }}</td>
+        <td>{{ rapport.derniereReception | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

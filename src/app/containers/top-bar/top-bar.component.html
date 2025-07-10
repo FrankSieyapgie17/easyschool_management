@@ -13,7 +13,7 @@
       <li class="nav-item px-3 ">
         <span class="text-white mb-0 row" style="font-size: 0.85em"><b>{{ username }}</b></span>
         <span class="m-0 p-0 row" style="margin-left: 7%; font-size: smaller;">
-        ( {{ 'Dernière_connexion'  | translate }} : {{ user?.email | dateTimeTransformPipe }} )
+        ( {{ 'Dernière_connexion'  | translate }} : {{ user?.updateDate | dateTimeTransformPipe }} )
       </span>
       </li>
     </ul>
@@ -55,42 +55,49 @@
           </ul>
         </button>
 
-    <div class="d-inline-block me-2" ngbDropdown placement="left">
-      <button class="btn text-white" ngbDropdownToggle>
-        <i class="fa fa-user"></i> {{user.nom}}
+    <div class="d-inline-block me-2" ngbDropdown placement="bottom-end">
+      <button class="btn text-white d-flex align-items-center gap-2" ngbDropdownToggle>
+        <img [src]="user.image"
+             alt="Profile Photo"
+             class="rounded-circle"
+             width="30" height="30" />
+        <span>{{ user.nom }}</span>
       </button>
-      <ul ngbDropdownMenu role="menu" aria-labelledby="dropdownMenuButton" class="dropdown-menu dropdown-menu-end">
 
+      <ul ngbDropdownMenu role="menu" class="dropdown-menu dropdown-menu-end">
         <li>
-          <a (click)="openModalUpdatePassword()" class="dropdown-item d-flex align-items-center" style="cursor: pointer;" ngbDropdownItem>
+          <a (click)="openModalUpdatePassword()" class="dropdown-item d-flex align-items-center" ngbDropdownItem style="cursor: pointer;">
             <i class="fa fa-lock me-2"></i>
             <span>{{ 'update-password' | translate }}</span>
           </a>
         </li>
-
         <li><hr class="dropdown-divider"></li>
-
         <li>
-          <a (click)="logout()" class="dropdown-item d-flex align-items-center " style="cursor: pointer;" ngbDropdownItem>
+          <a (click)="logout()" class="dropdown-item d-flex align-items-center" ngbDropdownItem style="cursor: pointer;">
             <i class="fa fa-sign-out me-2"></i>
             <span>{{ 'logout' | translate }}</span>
           </a>
         </li>
-
-        <a class="dropdown-item" href="#">
-          <i class="fa fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-          Profile
-        </a>
-        <a class="dropdown-item" href="#">
-          <i class="fa fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-          Settings
-        </a>
-        <a class="dropdown-item" href="#">
-          <i class="fa fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-          Activity Log
-        </a>
-
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="fa fa-user me-2 text-secondary"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="fa fa-cogs me-2 text-secondary"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="fa fa-list me-2 text-secondary"></i>
+            <span>Activity Log</span>
+          </a>
+        </li>
       </ul>
     </div>
+
   </div>
 </nav>

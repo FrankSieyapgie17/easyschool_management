@@ -15,11 +15,9 @@
           <tr>
             <td>{{ i + 1 }}</td>
             <td>{{ marque.nomMarque != null ? marque.nomMarque: '-'}}</td>
-            @if(marque.actif)  {
-            <td>Actif</td>
-            } @else {
-            <td>Inactif</td>
-            }
+            <td [ngClass]="{'text-success fw-bold': marque.actif, 'text-danger fw-bold': !marque.actif}">
+              {{ marque.actif ? 'Actif' : 'Inactif' }}
+            </td>
             <td>
               <small class="text-muted">
                 {{ formatDate(marque.dateCreation) }}

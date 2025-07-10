@@ -8,7 +8,7 @@
       <th class="fw-bold" scope="col">Email</th>
       <th class="fw-bold" scope="col">Téléphone</th>
       <th class="fw-bold" scope="col">Creation</th>
-      <th class="fw-bold" scope="col">Produit</th>
+      <th class="fw-bold" scope="col">Statut</th>
       <th class="fw-bold" scope="col">Montant</th>
       <th class="fw-bold" scope="col">Ville</th>
       <th class="fw-bold text-center" scope="col"> Actions</th>
@@ -28,7 +28,9 @@
                 {{ formatDate(fournisseur.dateCreation) }}
               </small>
             </td>
-            <td>{{ fournisseur.produitsDto?.nom }} </td>
+            <td [ngClass]="{'text-success fw-bold': fournisseur.actif, 'text-danger fw-bold': !fournisseur.actif}">
+              {{ fournisseur.actif ? 'Actif' : 'Inactif' }}
+            </td>
             <td> {{fournisseur.id}} </td>
             <td>{{ fournisseur.ville != null ? fournisseur.ville: '-' }}</td>
             <td class="text-center">

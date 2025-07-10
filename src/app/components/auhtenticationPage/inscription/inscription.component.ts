@@ -29,6 +29,9 @@ export class InscriptionComponent implements OnInit {
   passwordStrength = 0;
   passwordStrengthLabel = '';
   passwordStrengthClass = '';
+  base64Data: ArrayBuffer[] | undefined;
+  fileName: string;
+  imageProfileDisplay: any;
 
   utilisateurForm = this.fb.group({
     nom: ['', [Validators.required, Validators.minLength(2)]],
@@ -67,31 +70,30 @@ export class InscriptionComponent implements OnInit {
     });
   }
 
-  // Gestion du changement de fichier
-  onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFile = input.files[0];
+  toBase64(file: File, cb: Function): void {
+    const fileReader: FileReader = new FileReader();
+    fileReader.onload = function (e: any) {
+      const base64Data: string = e.target.result.substr(e.target.result.indexOf('base64,') + 'base64,'.length);
 
-      // Validation du fichier
-      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-      const maxSize = 5 * 1024 * 1024; // 5MB
+      cb(base64Data);
+    };
+    fileReader.readAsDataURL(file);
+  }
 
-      if (!allowedTypes.includes(this.selectedFile.type)) {
-        alert('Type de fichier non autorisé. Veuillez sélectionner une image (JPEG, PNG, GIF, WebP).');
-        this.selectedFile = null;
-        input.value = '';
-        return;
-      }
+  selectFiles(event: any): void {
+    const file = event.target.files[0];
 
-      if (this.selectedFile.size > maxSize) {
-        alert('La taille du fichier dépasse 5MB. Veuillez choisir un fichier plus petit.');
-        this.selectedFile = null;
-        input.value = '';
-        return;
-      }
-    } else {
-      this.selectedFile = null;
+    this.fileName=file.name;
+    if (file) {
+      this.toBase64(file, (base64Data: ArrayBuffer[] | undefined) => {
+
+        this.base64Data=base64Data;
+      });
+      const fileReader = new FileReader();
+      fileReader.onload = () => {
+        this.imageProfileDisplay = fileReader.result;
+      };
+      fileReader.readAsDataURL(file);
     }
   }
 
@@ -103,7 +105,9 @@ export class InscriptionComponent implements OnInit {
       email: this.utilisateurForm.value.email,
       tel: this.utilisateurForm.value.tel,
       password: this.utilisateurForm.value.password,
-      roles: this.utilisateurForm.value.roles
+      roles: this.utilisateurForm.value.roles,
+      byteImage: this.base64Data,
+      extension: this.fileName
     };
   }
 
@@ -117,7 +121,7 @@ export class InscriptionComponent implements OnInit {
       console.log('Fichier sélectionné', this.selectedFile);
 
       // Fermer le modal avec succès
-      this.activeModal.close('success-client');
+      this.activeModal.close('success-produit');
     } else {
       // Marquer tous les champs comme touchés pour afficher les erreurs
       this.utilisateurForm.markAllAsTouched();

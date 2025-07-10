@@ -1,0 +1,303 @@
+<!-- TEMPLATE HTML AMÉLIORÉ -->
+<form [formGroup]="contratForm" (ngSubmit)="onSubmit()">
+  <div class="modal-header">
+    <h5 class="modal-title">
+      <i class="bi bi-file-earmark-text me-2"></i>
+      Créer un contrat
+    </h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+  </div>
+
+  <div class="modal-body">
+
+    <!-- Champ Salaire -->
+    <div class="mb-3">
+      <label for="salaire" class="form-label">
+        Salaire <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-cash-coin"></i>
+        </span>
+        <input
+          formControlName="salaire"
+          id="salaire"
+          class="form-control"
+          type="number"
+          placeholder="Exemple: 150000"
+          min="1"
+          [class.is-valid]="contratForm.get('salaire')?.valid && contratForm.get('salaire')?.touched"
+          [class.is-invalid]="contratForm.get('salaire')?.invalid && contratForm.get('salaire')?.touched"
+        />
+        <span class="input-group-text">FCFA</span>
+        <span class="input-group-text" *ngIf="contratForm.get('salaire')?.valid && contratForm.get('salaire')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="contratForm.get('salaire')?.invalid && contratForm.get('salaire')?.touched">
+        <div *ngIf="contratForm.get('salaire')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le salaire est obligatoire
+        </div>
+        <div *ngIf="contratForm.get('salaire')?.errors?.['min']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le salaire doit être supérieur à 0
+        </div>
+        <div *ngIf="contratForm.get('salaire')?.errors?.['max']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le salaire ne peut pas dépasser 10 000 000 FCFA
+        </div>
+      </div>
+      <!-- Aide contextuelle -->
+      <div class="form-text" *ngIf="contratForm.get('salaire')?.valid && contratForm.get('salaire')?.value">
+        <i class="bi bi-info-circle me-1"></i>
+        Salaire annuel: {{ getSalaireAnnuel() | number:'1.0-0' }} FCFA
+      </div>
+    </div>
+
+    <!-- Champ Durée -->
+    <div class="mb-3">
+      <label for="dureeMois" class="form-label">
+        Durée <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-clock"></i>
+        </span>
+        <input
+          formControlName="dureeMois"
+          id="dureeMois"
+          class="form-control"
+          type="number"
+          placeholder="Exemple: 12"
+          min="1"
+          max="36"
+          [class.is-valid]="contratForm.get('dureeMois')?.valid && contratForm.get('dureeMois')?.touched"
+          [class.is-invalid]="contratForm.get('dureeMois')?.invalid && contratForm.get('dureeMois')?.touched"
+        />
+        <span class="input-group-text">mois</span>
+        <span class="input-group-text" *ngIf="contratForm.get('dureeMois')?.valid && contratForm.get('dureeMois')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="contratForm.get('dureeMois')?.invalid && contratForm.get('dureeMois')?.touched">
+        <div *ngIf="contratForm.get('dureeMois')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          La durée est obligatoire
+        </div>
+        <div *ngIf="contratForm.get('dureeMois')?.errors?.['min']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          La durée minimale est de 1 mois
+        </div>
+        <div *ngIf="contratForm.get('dureeMois')?.errors?.['max']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          La durée maximale est de 36 mois
+        </div>
+      </div>
+      <!-- Aide contextuelle -->
+      <div class="form-text" *ngIf="contratForm.get('dureeMois')?.valid && contratForm.get('dureeMois')?.value">
+        <i class="bi bi-info-circle me-1"></i>
+        Fin prévue: {{ getDateFinPrevue() | date:'dd/MM/yyyy' }}
+      </div>
+    </div>
+
+    <!-- Champ Poste -->
+    <div class="mb-3">
+      <label for="poste" class="form-label">
+        Poste <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-person-workspace"></i>
+        </span>
+        <input
+          formControlName="poste"
+          id="poste"
+          class="form-control"
+          placeholder="Exemple: Développeur Full Stack"
+          [class.is-valid]="contratForm.get('poste')?.valid && contratForm.get('poste')?.touched"
+          [class.is-invalid]="contratForm.get('poste')?.invalid && contratForm.get('poste')?.touched"
+        />
+        <span class="input-group-text" *ngIf="contratForm.get('poste')?.valid && contratForm.get('poste')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="contratForm.get('poste')?.invalid && contratForm.get('poste')?.touched">
+        <div *ngIf="contratForm.get('poste')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          L'intitulé du poste est obligatoire
+        </div>
+        <div *ngIf="contratForm.get('poste')?.errors?.['minlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          L'intitulé doit contenir au moins 3 caractères
+        </div>
+        <div *ngIf="contratForm.get('poste')?.errors?.['maxlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          L'intitulé ne peut pas dépasser 100 caractères
+        </div>
+      </div>
+    </div>
+
+    <!-- Champ Type de contrat -->
+    <div class="mb-3">
+      <label for="typeContrat" class="form-label">
+        Type de contrat <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-list-ul"></i>
+        </span>
+        <select
+          formControlName="typeContrat"
+          id="typeContrat"
+          class="form-select"
+          [class.is-valid]="contratForm.get('typeContrat')?.valid && contratForm.get('typeContrat')?.touched"
+          [class.is-invalid]="contratForm.get('typeContrat')?.invalid && contratForm.get('typeContrat')?.touched"
+        >
+          <option value="" disabled>Sélectionnez un type de contrat</option>
+          <option value="CDI">
+            <i class="bi bi-infinity"></i> CDI - Contrat à Durée Indéterminée
+          </option>
+          <option value="CDD">
+            <i class="bi bi-calendar-range"></i> CDD - Contrat à Durée Déterminée
+          </option>
+          <option value="STAGE">
+            <i class="bi bi-mortarboard"></i> STAGE - Contrat de stage
+          </option>
+          <option value="FREELANCE">
+            <i class="bi bi-laptop"></i> FREELANCE - Contrat freelance
+          </option>
+          <option value="CONSULTATION">
+            <i class="bi bi-person-gear"></i> CONSULTATION - Contrat de consultation
+          </option>
+        </select>
+        <span class="input-group-text" *ngIf="contratForm.get('typeContrat')?.valid && contratForm.get('typeContrat')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="contratForm.get('typeContrat')?.invalid && contratForm.get('typeContrat')?.touched">
+        <div *ngIf="contratForm.get('typeContrat')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Vous devez sélectionner un type de contrat
+        </div>
+      </div>
+      <!-- Aide contextuelle -->
+      <div class="form-text" *ngIf="contratForm.get('typeContrat')?.value">
+        <i class="bi bi-info-circle me-1"></i>
+        {{ getTypeContratDescription() }}
+      </div>
+    </div>
+
+    <!-- Champ Message -->
+    <div class="mb-3">
+      <label for="message" class="form-label">
+        Message <span class="text-muted">(optionnel)</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-envelope"></i>
+        </span>
+        <textarea
+          formControlName="message"
+          id="message"
+          class="form-control"
+          rows="3"
+          placeholder="Message d'accompagnement pour l'employé..."
+          [class.is-valid]="contratForm.get('message')?.valid && contratForm.get('message')?.touched && contratForm.get('message')?.value"
+          [class.is-invalid]="contratForm.get('message')?.invalid && contratForm.get('message')?.touched"
+        ></textarea>
+        <span class="input-group-text" *ngIf="contratForm.get('message')?.valid && contratForm.get('message')?.touched && contratForm.get('message')?.value">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="contratForm.get('message')?.invalid && contratForm.get('message')?.touched">
+        <div *ngIf="contratForm.get('message')?.errors?.['maxlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le message ne peut pas dépasser 500 caractères
+        </div>
+      </div>
+      <!-- Compteur de caractères -->
+      <div class="form-text d-flex justify-content-between">
+        <span>
+          <i class="bi bi-info-circle me-1"></i>
+          Message qui sera envoyé à l'employé
+        </span>
+        <span class="badge bg-light text-dark">
+          {{ getMessageLength() }}/500
+        </span>
+      </div>
+    </div>
+
+    <!-- Résumé du contrat -->
+    <div class="alert alert-info" *ngIf="contratForm.valid">
+      <h6 class="alert-heading">
+        <i class="bi bi-info-circle me-2"></i>
+        Résumé du contrat
+      </h6>
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-1">
+            <strong>Poste:</strong> {{ contratForm.get('poste')?.value }}
+          </p>
+          <p class="mb-1">
+            <strong>Type:</strong> {{ contratForm.get('typeContrat')?.value }}
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p class="mb-1">
+            <strong>Salaire:</strong> {{ contratForm.get('salaire')?.value | number:'1.0-0' }} FCFA/mois
+          </p>
+          <p class="mb-1">
+            <strong>Durée:</strong> {{ contratForm.get('dureeMois')?.value }} mois
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicateur de progression de validation -->
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+          <i class="bi bi-check2-square me-1"></i>
+          Progression de validation
+        </small>
+        <span class="badge bg-primary">{{ getValidationProgress() }}%</span>
+      </div>
+      <div class="progress mt-1" style="height: 4px;">
+        <div
+          class="progress-bar"
+          [style.width.%]="getValidationProgress()"
+          [class.bg-success]="getValidationProgress() === 100"
+          [class.bg-warning]="getValidationProgress() > 0 && getValidationProgress() < 100"
+          [class.bg-danger]="getValidationProgress() === 0"
+        ></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="cancel()"
+    >
+      <i class="bi bi-x-circle me-1"></i>
+      Annuler
+    </button>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="contratForm.invalid"
+    >
+      <i class="bi bi-plus-circle me-1"></i>
+      <span>Créer le contrat</span>
+    </button>
+  </div>
+</form>

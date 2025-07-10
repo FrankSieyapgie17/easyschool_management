@@ -91,7 +91,7 @@ export class AjoutFournisseurComponent implements OnInit{
     adresse: ['', Validators.required],
     status: [true, [Validators.required]],
     montant: [null as number,[Validators.required]],
-    produitId: [null as number ,[Validators.required]],
+    //produitId: [null as number ,[Validators.required]],
     ville: ['', Validators.required], // Nouveau champ ville
     contact: ['', [Validators.required, Validators.pattern('^[0-9+ ]{6,15}$')]],
     tel: ['', [Validators.required, Validators.pattern('^[0-9+ ]{6,15}$')]],
@@ -108,9 +108,10 @@ export class AjoutFournisseurComponent implements OnInit{
         adresse: formData.adresse || undefined,
         ville: formData.ville || undefined,
         contact: formData.contact!,
+        actif: formData.status ?? true,
         numTel: formData.tel!,
         montant: formData.montant || null,
-        produitId: formData.produitId || null,
+      //  produitId: formData.produitId || null,
 
       }
 
@@ -148,11 +149,12 @@ export class AjoutFournisseurComponent implements OnInit{
   updateFournisseur(fournisseurDto: FournisseurDto):void {
     this.fournisseurService.updateFournisseur(fournisseurDto).subscribe({
       next: (response) => {
+        this.activeModal.close('');
         ToastManagerService.toastSuccess('Fournisseur mis à jour avec succès');
         console.log('Fournisseur mis à jour avec succès: ', response);
       },
       error: (err)=> {
-        ToastManagerService.toastError(err.error.errors);
+        ToastManagerService.toastError('Erreur lors de la modification du fournisseur');
         console.log('Erreur lors de la modification du fournisseur')
     }
     });
@@ -189,8 +191,8 @@ export class AjoutFournisseurComponent implements OnInit{
         contact: this.selectedFournisseur.contact || '',
         tel: this.selectedFournisseur.numTel || '',
         montant: this.selectedFournisseur.montant || null,
-        status: this.selectedFournisseur.actif || true,
-        produitId: this.selectedFournisseur.produitId ||null
+        status: this.selectedFournisseur.actif ?? true,
+       // produitId: this.selectedFournisseur.produitId ||null
       });
     }
     }

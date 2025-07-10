@@ -1,0 +1,44 @@
+<section class="section">
+  <app-pagetitle
+    [pagetitle]="'Contrats'"
+    [first]="'Contrats'"
+    [second]="'Liste'"
+    [isActifFirst]="true"
+    [isActifSecond]="true"
+  ></app-pagetitle>
+
+  <div class="row">
+    <div class="d-flex justify-content-end">
+      <button
+        type="button"
+        class="btn btn-sm me-2 mb-2 button-color" (click)="openAddModal()">
+        <i class="fa-solid fa-plus"></i>&nbsp;
+        Ajouter Contrat
+      </button>
+      <button
+        style="background-color: #DB2B39; color: white; right: 12px;"
+        class="btn me-2 mb-2"
+        type="button"
+        routerLink="/dashboard"
+      >
+        <i class="fa fa-arrow-circle-o-left"></i> {{ 'retour' | translate }}
+      </button>
+    </div>
+
+    <div class="col-md-4 mb-4" *ngFor="let contrat of contrats">
+      <div class="card shadow">
+        <div class="card-body">
+          <h5 class="card-title">{{ contrat.employe?.nom }} {{ contrat.employe?.prenom }}</h5>
+          <p class="card-text">Type : {{ contrat.typeContrat }}</p>
+          <p class="card-text">Salaire : {{ contrat.salaire }} FCFA</p>
+          <p class="card-text">Du {{ contrat.dateDebut | date:'shortDate' }} au {{ contrat.dateFin | date:'shortDate' }}</p>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" [style.width.%]="getProgress(contrat)" aria-valuemin="0" aria-valuemax="100">
+              {{ getProgress(contrat) }}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

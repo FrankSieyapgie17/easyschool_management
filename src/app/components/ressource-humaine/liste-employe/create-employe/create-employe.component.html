@@ -1,0 +1,242 @@
+<!-- TEMPLATE HTML AMÉLIORÉ -->
+<form [formGroup]="employeForm" (ngSubmit)="onSubmit()">
+  <div class="modal-header">
+    <h5 class="modal-title" id="employeModalLabel">
+      <i class="bi bi-person-plus me-2" *ngIf="!isEditMode"></i>
+      <i class="bi bi-person-gear me-2" *ngIf="isEditMode"></i>
+      {{ isEditMode ? 'Modifier un Employé' : 'Ajouter un Employé' }}
+    </h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+  </div>
+
+  <div class="modal-body">
+
+    <!-- Champ Nom -->
+    <div class="mb-3">
+      <label class="form-label">Nom <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-person"></i>
+        </span>
+        <input
+          type="text"
+          formControlName="nom"
+          class="form-control"
+          placeholder="Entrez le nom"
+          [class.is-valid]="employeForm.get('nom')?.valid && employeForm.get('nom')?.touched"
+          [class.is-invalid]="employeForm.get('nom')?.invalid && employeForm.get('nom')?.touched"
+        />
+        <span class="input-group-text" *ngIf="employeForm.get('nom')?.valid && employeForm.get('nom')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="employeForm.get('nom')?.invalid && employeForm.get('nom')?.touched">
+        <div *ngIf="employeForm.get('nom')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le nom est obligatoire
+        </div>
+        <div *ngIf="employeForm.get('nom')?.errors?.['minlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le nom doit contenir au moins 2 caractères
+        </div>
+        <div *ngIf="employeForm.get('nom')?.errors?.['maxlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le nom ne peut pas dépasser 50 caractères
+        </div>
+      </div>
+    </div>
+
+    <!-- Champ Prénom -->
+    <div class="mb-3">
+      <label class="form-label">
+        Prénom <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-person"></i>
+        </span>
+        <input
+          type="text"
+          formControlName="prenom"
+          class="form-control"
+          placeholder="Entrez le prénom"
+          [class.is-valid]="employeForm.get('prenom')?.valid && employeForm.get('prenom')?.touched"
+          [class.is-invalid]="employeForm.get('prenom')?.invalid && employeForm.get('prenom')?.touched"
+        />
+        <span class="input-group-text" *ngIf="employeForm.get('prenom')?.valid && employeForm.get('prenom')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="employeForm.get('prenom')?.invalid && employeForm.get('prenom')?.touched">
+        <div *ngIf="employeForm.get('prenom')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le prénom est obligatoire
+        </div>
+        <div *ngIf="employeForm.get('prenom')?.errors?.['minlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le prénom doit contenir au moins 2 caractères
+        </div>
+        <div *ngIf="employeForm.get('prenom')?.errors?.['maxlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le prénom ne peut pas dépasser 50 caractères
+        </div>
+      </div>
+    </div>
+
+    <!-- Champ Email -->
+    <div class="mb-3">
+      <label class="form-label">
+        Email <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-envelope"></i>
+        </span>
+        <input
+          type="email"
+          formControlName="email"
+          class="form-control"
+          placeholder="exemple@email.com"
+          [class.is-valid]="employeForm.get('email')?.valid && employeForm.get('email')?.touched"
+          [class.is-invalid]="employeForm.get('email')?.invalid && employeForm.get('email')?.touched"
+        />
+        <span class="input-group-text" *ngIf="employeForm.get('email')?.valid && employeForm.get('email')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="employeForm.get('email')?.invalid && employeForm.get('email')?.touched">
+        <div *ngIf="employeForm.get('email')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          L'email est obligatoire
+        </div>
+        <div *ngIf="employeForm.get('email')?.errors?.['email']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Format d'email invalide
+        </div>
+      </div>
+    </div>
+
+    <!-- Champ Téléphone -->
+    <div class="mb-3">
+      <label class="form-label">
+        Téléphone <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-telephone me-2"></i>
+        </span>
+        <input
+          type="tel"
+          formControlName="telephone"
+          class="form-control"
+          placeholder="677 355 467"
+          [class.is-valid]="employeForm.get('telephone')?.valid && employeForm.get('telephone')?.touched"
+          [class.is-invalid]="employeForm.get('telephone')?.invalid && employeForm.get('telephone')?.touched"
+        />
+        <span class="input-group-text" *ngIf="employeForm.get('telephone')?.valid && employeForm.get('telephone')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="employeForm.get('telephone')?.invalid && employeForm.get('telephone')?.touched">
+        <div *ngIf="employeForm.get('telephone')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le téléphone est obligatoire
+        </div>
+        <div *ngIf="employeForm.get('telephone')?.errors?.['pattern']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Format de téléphone invalide (ex: 677 355 467)
+        </div>
+        <div *ngIf="employeForm.get('telephone')?.errors?.['minlength']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Le numéro doit contenir au moins 9 chiffres
+        </div>
+      </div>
+    </div>
+
+    <!-- Champ Rôle -->
+    <div class="mb-3">
+      <label class="form-label">
+        <i class="bi bi-shield-check me-2"></i>
+        Rôle <span class="text-danger">*</span>
+      </label>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-list-ul"></i>
+        </span>
+        <select
+          class="form-select"
+          formControlName="roleId"
+          [class.is-valid]="employeForm.get('roleId')?.valid && employeForm.get('roleId')?.touched"
+          [class.is-invalid]="employeForm.get('roleId')?.invalid && employeForm.get('roleId')?.touched"
+        >
+          <option value="" disabled>Sélectionnez un rôle</option>
+          @for(role of roles; track role.id) {
+            <option [value]="role.id">
+              {{ role.libelle }}
+            </option>
+          }
+        </select>
+        <span class="input-group-text" *ngIf="employeForm.get('roleId')?.valid && employeForm.get('roleId')?.touched">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </span>
+      </div>
+      <!-- Messages d'erreur -->
+      <div class="invalid-feedback" *ngIf="employeForm.get('roleId')?.invalid && employeForm.get('roleId')?.touched">
+        <div *ngIf="employeForm.get('roleId')?.errors?.['required']">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Vous devez sélectionner un rôle
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicateur de progression de validation -->
+    <div class="mb-3" *ngIf="showValidationProgress">
+      <div class="d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+          <i class="bi bi-check2-square me-1"></i>
+          Progression de validation
+        </small>
+        <span class="badge bg-primary">{{ getValidationProgress() }}%</span>
+      </div>
+      <div class="progress mt-1" style="height: 4px;">
+        <div
+          class="progress-bar"
+          [style.width.%]="getValidationProgress()"
+          [class.bg-success]="getValidationProgress() === 100"
+          [class.bg-warning]="getValidationProgress() > 0 && getValidationProgress() < 100"
+          [class.bg-danger]="getValidationProgress() === 0"
+        ></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-sm btn-secondary"
+      (click)="cancel()"
+    >
+      <i class="bi bi-x-circle me-1"></i>
+      Annuler
+    </button>
+
+    <button
+      type="submit"
+      class="btn btn-sm ms-2"
+      [disabled]="employeForm.invalid"
+      [class.btn-success]="!isEditMode"
+      [class.btn-warning]="isEditMode"
+    >
+      <i class="bi bi-save me-1"></i>
+      <span *ngIf="!isEditMode ">{{ 'Enregistrer' | translate }}</span>
+      <span *ngIf="isEditMode ">{{ 'Modifier' | translate }}</span>
+
+    </button>
+  </div>
+</form>

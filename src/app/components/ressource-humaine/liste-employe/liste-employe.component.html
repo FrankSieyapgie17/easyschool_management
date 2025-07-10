@@ -1,0 +1,60 @@
+<section class="section">
+  <app-pagetitle
+    [pagetitle]="'Employés'"
+    [first]="'Employés'"
+    [second]="'Liste'"
+    [isActifFirst]="true"
+    [isActifSecond]="true"
+  ></app-pagetitle>
+
+  <div class="row">
+    <div class="d-flex justify-content-end">
+      <button
+        type="button"
+        class="btn btn-sm me-2 mb-2 button-color"
+        (click)="openAddModal()">
+        <i class="fa-solid fa-plus"></i>&nbsp;
+        Ajouter Client
+      </button>
+      <button
+        style="background-color: #DB2B39; color: white; right: 12px;"
+        class="btn me-2 mb-2"
+        type="button"
+        routerLink="/dashboard"
+      >
+        <i class="fa fa-arrow-circle-o-left"></i> {{ 'retour' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (employe$ ;  as employe) {
+    <ng-container>
+      <div class="content mt-4 mb-5">
+        <div class="container-fluid pe-0 ps-0">
+          <div class="card shadow card-solid">
+            <div class="card-header card-header-padding p-2">
+              <h6 class="float-start m-0 mt-1 ms-2 font-weight-bold">
+                Liste des Employés
+              </h6>
+              <span class="ms-2 badge button-color">({{employe.length}})</span>
+            </div>
+            <div class="card-body p-0 bg-white">
+              @if (errorMsg) {
+                <div class="alert alert-danger">
+                  {{ errorMsg }}
+                </div>
+              }
+
+              <app-employe-item
+                [employeDtos]="employe"
+                (editEvent)="handleUpdate($event)">
+              </app-employe-item>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  }
+
+</section>
+

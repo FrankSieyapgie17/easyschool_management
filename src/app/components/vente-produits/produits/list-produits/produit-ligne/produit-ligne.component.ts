@@ -7,13 +7,15 @@ import {TranslatePipe} from "@ngx-translate/core";
 import {NgxPaginationModule} from "ngx-pagination";
 import {DateTimeTransforme} from "../../../../../pipe/date-time-transforme";
 import {ProduitService} from "../../../../../../Services/produit.service";
+import {NgClass} from "@angular/common";
 
 @Component({
   selector: 'app-produit-ligne',
   standalone: true,
   imports: [
     TranslatePipe,
-    NgxPaginationModule
+    NgxPaginationModule,
+    NgClass
   ],
   templateUrl: './produit-ligne.component.html',
   styleUrl: './produit-ligne.component.scss'

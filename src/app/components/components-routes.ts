@@ -24,6 +24,10 @@ export const componentsRoutes: Routes = [
   {
     path: 'other',
     loadChildren: ()=> import('./auhtenticationPage/oderRoute').then(m=> m.oderRoute)
+  },
+  {
+    path: 'rh',
+    loadChildren: ()=> import('./ressource-humaine/res-humaine-route').then(m=>m.resHumaineRoute)
   }
 
 

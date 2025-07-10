@@ -1,0 +1,90 @@
+<div class="table-responsive mt-3" *ngIf="employeDtos.length > 0">
+  <table class="table table-striped card-table table-hover table table-mobile-md">
+    <thead class="table-light field-font-header">
+    <tr>
+      <th class="fw-bold" scope="col">Matricule</th>
+      <th class="fw-bold" scope="col">Nom</th>
+      <th class="fw-bold" scope="col">Prénom</th>
+      <th class="fw-bold" scope="col">Email</th>
+      <th class="fw-bold" scope="col">Téléphone</th>
+      <th class="fw-bold" scope="col">Creation</th>
+      <th class="fw-bold" scope="col">Statut</th>
+      <th class="fw-bold" scope="col">Rôle</th>
+      <th class="fw-bold text-center" scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+      @if (employeDtos && employeDtos.length > 0) {
+        @for (employe of employeDtos | paginate: {itemsPerPage:50, currentPage: gridListings} ; track employe.id; let i = $index) {
+          <tr>
+            <td>{{ employe.numeroMatricule }}</td>
+            <td>{{ employe.nom != null ? employe.nom: '-'}}</td>
+            <td>{{ employe.prenom }}</td>
+            <td>{{ employe.email }}</td>
+            <td>{{ employe.telephone }}</td>
+            <td>
+              <small class="text-muted">
+                {{ formatDate(employe.dateCreation) }}
+              </small>
+            </td>
+            <td>{{ employe.statut }}</td>
+            <td>{{ employe.role?.libelle != null ? employe.role?.libelle: '-' }}</td>
+            <td class="text-center">
+              <button
+                class="btn btn-sm btn-warning me-1"
+                (click)="editEmploye(employe)"
+                title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteEmploye(employe)"
+                title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <div class="text-muted">
+              <i class="fa fa-inbox fa-2x mb-2"></i>
+              <p>Aucune donnée disponible</p>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination-area text-center">
+  <pagination-controls (pageChange)="gridListings = $event"></pagination-controls>
+</div>
+
+<!-- Modal de confirmation de suppression -->
+@if (showDeleteModal) {
+  <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmer la suppression</h5>
+          <button type="button" class="btn-close" (click)="cancelDelete()"></button>
+        </div>
+        <div class="modal-body">
+          <p>Êtes-vous sûr de vouloir supprimer l'employé <strong>{{ employeToDelete?.nom }}</strong> ?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cancelDelete()">
+            Annuler
+          </button>
+          <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+

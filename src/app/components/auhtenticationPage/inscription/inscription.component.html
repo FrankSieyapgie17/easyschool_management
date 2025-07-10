@@ -225,16 +225,16 @@
       <label for="photo" class="form-label">Photo</label>
       <div class="input-group">
         <span class="input-group-text"><i class="bi bi-image"></i></span>
-        <input type="file" id="photo" class="form-control" accept="image/*" (change)="onFileChange($event)">
-        @if(selectedFile) {
+        <input type="file" id="photo" class="form-control" accept="image/*" (change)="selectFiles($event)">
+        @if(fileName=='') {
           <span class="input-group-text">
             <i class="bi bi-check-circle-fill text-success"></i>
           </span>
         }
       </div>
-      @if(selectedFile) {
+      @if(fileName=='') {
         <div class="valid-feedback d-block">
-          <span>Fichier sélectionné: {{selectedFile.name}} ✓</span>
+          <span>Fichier sélectionné: {{ fileName }} ✓</span>
         </div>
       }
     </div>

@@ -144,7 +144,6 @@ export class AjoutProduitComponent implements OnInit {
           ToastManagerService.toastSuccess('Produit ajouté avec succès');
           this.resetForm();
           this.produitSaved.emit();
-          // ÉVITER window.location.reload() - utiliser plutôt l'émission d'événement
         },
         error: (err) => {
           console.error('Erreur complète:', err);
@@ -157,7 +156,6 @@ export class AjoutProduitComponent implements OnInit {
       });
     } else {
       console.log('Formulaire invalide:', this.produitForm.errors);
-      // Afficher les erreurs spécifiques
       Object.keys(this.produitForm.controls).forEach(key => {
         const control = this.produitForm.get(key);
         if (control?.invalid) {

@@ -4,6 +4,7 @@ import {Observable} from "rxjs";
 import {FournisseurDto} from "../gs-api/src/models/fournisseur-dto";
 import {environment} from "../environments/environment";
 import {FournisseurCriteria} from "../gs-api/src/models/FournisseurCriteria";
+import {FournisseurRapportDto} from "../gs-api/src/models/fournisseur-rapport-dto";
 
 @Injectable({
   providedIn: 'root'
@@ -44,5 +45,10 @@ export class StockService {
 
   findByCriteria(criteria: FournisseurCriteria): Observable<FournisseurDto[]> {
     return this.http.post<FournisseurDto[]>(`${this.apiUrl}/findByCriteria`, criteria);
+  }
+
+  genererRapport(nom?: string): Observable<FournisseurRapportDto[]> {
+    const params = nom ? new HttpParams().set('nom', nom) : new HttpParams();
+    return this.http.get<FournisseurRapportDto[]>(`${this.apiUrl}/getRapport'`, { params });
   }
 }

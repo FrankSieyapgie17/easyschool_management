@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {NgIf} from "@angular/common";
+import {NgClass, NgIf} from "@angular/common";
 import {NgxPaginationModule} from "ngx-pagination";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {DateTimeTransforme} from "../../../../../pipe/date-time-transforme";
@@ -13,7 +13,8 @@ import {AddMarqueComponent} from "../add-marque/add-marque.component";
   standalone: true,
   imports: [
     NgIf,
-    NgxPaginationModule
+    NgxPaginationModule,
+    NgClass
   ],
   templateUrl: './ligne-marque.component.html',
   styleUrl: './ligne-marque.component.scss'

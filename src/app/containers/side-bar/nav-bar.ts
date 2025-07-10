@@ -43,8 +43,8 @@ export const MenuItems = signal<MenuItem[]>([
       label: 'Employés & Contrats',
       icon: 'fas fa-users',
       children: [
-        { id: 'employes-list', label: 'Liste Employés', icon: 'fas fa-user-tie', route: '/employes/liste' },
-        { id: 'contrats', label: 'Contrats', icon: 'fas fa-file-contract', route: '/employes/contrats' }
+        { id: 'employes-list', label: 'Liste Employés', icon: 'fas fa-user-tie', route: '/rh/employe/liste' },
+        { id: 'contrats', label: 'Contrats', icon: 'fas fa-file-contract', route: '/rh/contrat/liste' }
       ]
     },
     {
