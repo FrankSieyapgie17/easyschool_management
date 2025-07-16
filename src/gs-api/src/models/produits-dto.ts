@@ -16,6 +16,7 @@ export interface ProduitsDto {
   extension?: string;
   byteImage?: Array<ArrayBuffer>;
   nom?: string;
+  prixAchat?: number;
   prixUnitaire?: number;
   quantite?: number;
   quantiteSeuil?: number;

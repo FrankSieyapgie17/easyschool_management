@@ -1,0 +1,56 @@
+<!-- ✅ reception-modal.component.html -->
+<div class="modal-header">
+  <h4 class="modal-title">Formulaire de réception</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="receptionForm">
+    <div class="mb-3">
+      <label>Fournisseur :</label>
+      <select class="form-select" formControlName="fournisseur">
+        @for(f of fournisseurs; track $index){
+          <option [ngValue]="f">{{ f.nomFour }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix unitaire (€)</th>
+          <th>Total (€)</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody formArrayName="produits">
+        <tr *ngFor="let prodCtrl of produits.controls; let i = index" [formGroupName]="i">
+          <td>
+            <select class="form-select" formControlName="produits" (change)="onProduitChange(i)">
+              <option *ngFor="let p of produitsDisponibles" [ngValue]="p">
+                {{ p.designation }} - {{ p.prix }}€
+              </option>
+            </select>
+          </td>
+          <td><input class="form-control" type="number" formControlName="quantite" (input)="updateTotal(i)" /></td>
+          <td><input class="form-control" type="number" formControlName="prixUnitaire" readonly /></td>
+          <td>{{ getLigneTotal(i) | number:'1.2-2' }} €</td>
+          <td><button class="btn btn-danger" type="button" (click)="removeProduit(i)">Supprimer</button></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-3 text-end">
+      <strong>Total général : {{ totalGeneral | number:'1.2-2' }} €</strong>
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-secondary" type="button" (click)="cancel()">Annuler</button>
+  <button class="btn btn-primary" type="button" (click)="valider()">Enregistrer</button>
+</div>

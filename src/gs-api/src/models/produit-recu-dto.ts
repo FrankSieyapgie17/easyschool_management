@@ -4,7 +4,7 @@ import { ReceptionDto } from './reception-dto';
 export interface ProduitRecuDto {
   dateRecep?: string;
   id?: number;
-  produitsDto?: ProduitsDto;
+  produits?: ProduitsDto;
   quantite?: number;
-  receptionDto?: ReceptionDto;
+  total?: number;
 }

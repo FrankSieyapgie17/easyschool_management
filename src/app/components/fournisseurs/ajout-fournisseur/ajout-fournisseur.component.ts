@@ -110,8 +110,7 @@ export class AjoutFournisseurComponent implements OnInit{
         contact: formData.contact!,
         actif: formData.status ?? true,
         numTel: formData.tel!,
-        montant: formData.montant || null,
-      //  produitId: formData.produitId || null,
+        montant: formData.montant || null
 
       }
 

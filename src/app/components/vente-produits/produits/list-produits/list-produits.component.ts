@@ -17,6 +17,7 @@ import {ToastManagerService} from "../../../../service/toast-manager.service";
 import {CategorieService} from "../../../../../Services/categorie.service";
 import {MarqueService} from "../../../../../Services/marque.service";
 import {ProduitLigneComponent} from "./produit-ligne/produit-ligne.component";
+import {ReceptionComponent} from "../../../fournisseurs/reception/reception.component";
 
 @Component({
   selector: 'app-list-produits',
@@ -190,4 +191,12 @@ export class ListProduitsComponent implements OnInit {
   }
 
 
+  openReceptionModal() {
+    const modalRef = this.modalService.open(ReceptionComponent, {size: 'lg', backdrop: 'static', animation: true});
+    modalRef.closed.subscribe((res) => {
+      if('success-recection' === res) {
+        this.load();
+      }
+    })
+  }
 }
